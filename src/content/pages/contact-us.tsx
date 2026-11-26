@@ -1,5 +1,7 @@
 export const data = {
   en: {
+    invalid_fields: "Please check your name, phone number and email address.",
+    send_error: "We could not confirm your message was sent. Please try again or call us.",
     title: "Contact us | Perident Dentistry",
     meta_description:
       "Looking for dental services? Our team of dental professionals offer a wide range of services to help you maintain your oral health. From teeth cleaning and whitening to more complex procedures, we're here to help. Contact us today to schedule a consultation.",
@@ -11,6 +13,8 @@ export const data = {
       "Do you have a question? Would you like to book a free initial consultation? Call us or enquire below.",
   },
   hu: {
+    invalid_fields: "Kérjük, ellenőrizze a nevét, telefonszámát és e-mail-címét.",
+    send_error: "Az üzenet elküldését nem sikerült megerősíteni. Kérjük, próbálja újra, vagy hívjon minket.",
     title: "Forduljon hozzánk | Perident Fogászat",
     meta_description:
       "Fogászati kezelésre van szüksége? Fogorvosi csapatunk széles körű szolgáltatást nyújt, hogy segítsen megőrizni szája egészségét. A fogtisztítástól és fehérítéstől a bonyolultabb eljárásokig itt vagyunk, hogy segítsünk. Vegye fel velünk a kapcsolatot még ma, hogy időpontot egyeztethessünk.",
@@ -22,6 +26,8 @@ export const data = {
       "Kérdése van? El szeretne jönni egy ingyenes konzultációra? Hívjon minket, vagy érdeklődjön alább.",
   },
   de: {
+    invalid_fields: "Bitte prüfen Sie Ihren Namen, Ihre Telefonnummer und Ihre E-Mail-Adresse.",
+    send_error: "Der Versand konnte nicht bestätigt werden. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
     title: "Kontaktiere uns | Zahnarztpraxis Perident",
     meta_description:
       "Suchen Sie nach zahnärztlichen Leistungen? Unser Team von Zahnärzten bietet eine breite Palette von Dienstleistungen an, um Sie bei der Erhaltung Ihrer Mundgesundheit zu unterstützen. Von der Zahnreinigung und Aufhellung bis hin zu komplexeren Verfahren sind wir hier, um zu helfen. Kontaktieren Sie uns noch heute, um einen Beratungstermin zu vereinbaren.",

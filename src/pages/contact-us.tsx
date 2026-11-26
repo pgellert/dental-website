@@ -10,6 +10,8 @@ import PeridentMap from "@components/google-map"
 import { global_data } from "@content/global"
 import { data } from "@content/pages/contact-us"
 
+import { fieldLimits, isValidContactEmail } from "../../lib/contact-form"
+
 export default function Home() {
   const { locale } = useRouter()
   const content = data[locale]
@@ -35,26 +37,34 @@ function Content({ content, global_content }) {
   const [phone, setPhone] = useState("")
   const [message, setMessage] = useState("")
 
+  const [error, setError] = useState("")
+  const [sending, setSending] = useState(false)
+
   async function handleOnSubmit(e) {
     e.preventDefault()
-
-    // Validate
-    var mailformat = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/
-    if (name === "" || phone === "" || !mailformat.test(email)) {
-      alert("Incorrect fields")
+    if (!name.trim() || !phone.trim() || !isValidContactEmail(email)) {
+      setError(content.invalid_fields)
+      return
     }
 
-    await fetch("/api/form-submit", {
-      method: "POST",
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        phone: phone,
-        message: message,
-        locale: router.locale,
-      }),
-    })
-
+    setError("")
+    setSending(true)
+    try {
+      const response = await fetch("/api/form-submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, message, locale: router.locale }),
+      })
+      if (!response.ok) {
+        setError(content.send_error)
+        return
+      }
+    } catch {
+      setError(content.send_error)
+      return
+    } finally {
+      setSending(false)
+    }
     router.push("/thank-you")
   }
 
@@ -106,7 +116,7 @@ function Content({ content, global_content }) {
             <hr className="mt-4 mb-6"></hr>
             <div>
               <form onSubmit={handleOnSubmit}>
-                <fieldset>
+                <fieldset disabled={sending}>
                   <legend className="mb-4 text-lg font-semibold text-sky-500">
                     {global_content.contact.enquire}
                   </legend>
@@ -118,6 +128,8 @@ function Content({ content, global_content }) {
                       onChange={(e) => setName(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="name"
+                      maxLength={fieldLimits.name}
+                      required
                       type="text"
                       placeholder="Nagy Gábor"
                     />
@@ -130,6 +142,8 @@ function Content({ content, global_content }) {
                       onChange={(e) => setEmail(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="email"
+                      maxLength={fieldLimits.email}
+                      required
                       type="email"
                       placeholder="gabor@gmail.com"
                     />
@@ -142,6 +156,8 @@ function Content({ content, global_content }) {
                       onChange={(e) => setPhone(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="tel"
+                      maxLength={fieldLimits.phone}
+                      required
                       type="tel"
                       placeholder="+36205675678"
                     />
@@ -154,6 +170,7 @@ function Content({ content, global_content }) {
                       onChange={(e) => setMessage(e.target.value)}
                       className="resize-y min-h-[100px] placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="message"
+                      maxLength={fieldLimits.message}
                       placeholder={global_content.contact.message_hint}
                     />
                   </div>
@@ -165,6 +182,7 @@ function Content({ content, global_content }) {
                       {global_content.contact.send}
                     </button>
                   </div>
+                  {error && <p role="alert">{error}</p>}
                 </fieldset>
               </form>
             </div>
