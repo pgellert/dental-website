@@ -15,15 +15,34 @@ function isValidEmail(email: string): boolean {
 }
 
 export default async function handler(req, res) {
-  const body = JSON.parse(req.body)
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST")
+    return res.status(405).end()
+  }
 
-  const message = `
-    Name: ${body.name}<br>
-    Email: ${body.email}<br>
-    Phone: ${body.phone}<br>
-    Local: ${body.locale}<br>
-    Message: ${body.message}
-    `
+  let body
+  try {
+    body = typeof req.body === "string" ? JSON.parse(req.body) : req.body
+  } catch {
+    return res.status(400).end()
+  }
+  if (
+    !body ||
+    !["name", "email", "phone", "locale", "message"].every(
+      (field) => typeof body[field] === "string",
+    ) ||
+    !isValidEmail(body.email)
+  ) {
+    return res.status(400).end()
+  }
+
+  const message = [
+    `Name: ${body.name}`,
+    `Email: ${body.email}`,
+    `Phone: ${body.phone}`,
+    `Locale: ${body.locale}`,
+    `Message: ${body.message}`,
+  ].join("\n")
 
   const params = {
     Destination: {
@@ -36,21 +55,14 @@ export default async function handler(req, res) {
         Data: "Contact Form Submission",
       },
       Body: {
-        Html: {
+        Text: {
           Charset: "UTF-8",
           Data: message,
         },
       },
     },
     Source: "forms@fogorvosgyor.hu",
-    ReplyToAddresses: [
-      "EMAIL_ADDRESS",
-      /* more items */
-    ],
-  }
-
-  if (isValidEmail(body.email)) {
-    params.ReplyToAddresses = [body.email]
+    ReplyToAddresses: [body.email],
   }
 
   await sesClient.send(new SendEmailCommand(params))
