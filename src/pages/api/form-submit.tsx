@@ -1,5 +1,7 @@
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses"
 
+import { fieldLimits, isValidContactEmail } from "../../../lib/contact-form"
+
 const sesClient = new SESClient({
   region: "us-east-1",
   credentials: {
@@ -8,11 +10,7 @@ const sesClient = new SESClient({
   },
 })
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-function isValidEmail(email: string): boolean {
-  return emailPattern.test(email)
-}
+export const config = { api: { bodyParser: { sizeLimit: "64kb" } } }
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -28,10 +26,13 @@ export default async function handler(req, res) {
   }
   if (
     !body ||
-    !["name", "email", "phone", "locale", "message"].every(
-      (field) => typeof body[field] === "string",
+    !Object.entries(fieldLimits).every(
+      ([field, limit]) =>
+        typeof body[field] === "string" && body[field].length <= limit,
     ) ||
-    !isValidEmail(body.email)
+    !body.name.trim() ||
+    !body.phone.trim() ||
+    !isValidContactEmail(body.email)
   ) {
     return res.status(400).end()
   }
