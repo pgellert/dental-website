@@ -112,8 +112,8 @@ Implantate sind nicht empfohlen bei unbehandeltem Diabetes, aktiver Zahnfleische
 **Wie lange halten Implantate?**  
 Bei richtiger Pflege und regelmäßiger Kontrolle können Implantate ein Leben lang halten. Die Krone muss nach 15-20 Jahren wegen natürlichem Verschleiß ersetzt werden, das Implantat selbst verbleibt jedoch meist dauerhaft.
 
-**Ist die Implantation schmerzhaft?**  
-Die meisten Patienten berichten von minimalen Beschwerden. Das Einsetzen erfolgt unter lokaler Betäubung, und postoperative Schmerzen sind meist mild und mit rezeptfreien Schmerzmitteln gut behandelbar.
+**Ist eine Zahnimplantation schmerzfrei?**
+Das Implantat wird unter örtlicher Betäubung eingesetzt. Ziel ist es, Schmerzen während des Eingriffs zu verhindern. Druck oder Vibrationen können Sie trotzdem spüren. Nach dem Abklingen der Betäubung können vorübergehend Schmerzen oder Schwellungen auftreten. Beschwerden und Heilungsverlauf sind individuell verschieden. Bei der Beratung erklärt Ihnen Ihr Zahnarzt, womit Sie rechnen können und wie sich Beschwerden nach dem Eingriff lindern lassen.
 
 **Wie pflegt man Implantate?**  
 Implantate werden wie natürliche Zähne gepflegt: tägliches Zähneputzen, Zahnseide und regelmäßige Kontrollen. Bei Bedarf empfehlen wir spezielle Hilfsmittel.

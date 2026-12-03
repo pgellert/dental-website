@@ -22,7 +22,7 @@ Az egyedileg készített koronák tökéletesen illeszkednek meglévő fogaihoz 
 
 **Újra élvezheti kedvenc ételeit:**
 
-A kivehető protézisekkel ellentétben, amelyek elmozdulhatnak vagy korlátozzák az étrendet, az implantátumok akár 90 kg/cm² harapási erőt is képesek biztosítani – akárcsak a természetes fogak.
+A kivehető protézisekkel ellentétben, amelyek elmozdulhatnak vagy korlátozzák az étrendet, a rögzített fogpótlások sok páciens számára stabilabb rágásérzetet adhatnak. Az elérhető funkció az egyéni kezelési tervtől és a gyógyulástól függ.
 
 **Nem károsítja a szomszédos fogakat:**
 
@@ -122,9 +122,9 @@ Az elkészült koronát biztonságosan rögzítjük az implantátumra, és ellen
 
 ## Gyakran ismételt kérdések az implantátumokról
 
-**Mennyire fájdalmas a fogászati implantáció?**
+**Fájdalommentes a fogimplantátum beültetése?**
 
-Az implantációs beavatkozás teljesen fájdalommentes, mivel helyi érzéstelenítésben történik. A legtöbb páciens nem érez fájdalmat a beültetés során, csak minimális kellemetlenséget. A műtét utáni fájdalom általában enyhe, és vény nélkül kapható fájdalomcsillapítóval könnyen kezelhető.
+A beültetés helyi érzéstelenítésben történik, így a beavatkozás alatt a cél a fájdalom megelőzése. Közben nyomást vagy rezgést érezhet. Az érzéstelenítő elmúlása után átmeneti fájdalom vagy duzzanat jelentkezhet, ennek mértéke és a felépülés ideje egyénenként változik. A konzultáción kezelőorvosa ismerteti, mire számíthat, és hogyan enyhíthető a műtét utáni kellemetlenség.
 
 **Mennyibe kerülnek az implantátumok? – Implantátum árak Győrben:**
 
@@ -140,7 +140,7 @@ A legtöbb egészséges felnőtt megfelelő csontállománnyal alkalmas az impla
 
 **Kik nem kaphatnak implantátumot?**
 
-Nem ajánlott implantátum olyanoknak, akiknek kezeletlen cukorbetegsége, aktív ínygyulladása van, erős dohányosok vagy onkológiai kezelés alatt állnak. Sok esetben azonban ezek a körülmények kezelhetők.
+Bizonyos betegségek, gyógyszerek, aktív szájüregi gyulladás, dohányzás vagy folyamatban lévő onkológiai kezelés befolyásolhatja az implantáció időzítését és kockázatait. Ezek önmagukban nem minden esetben jelentenek kizáró okot. A kezelőorvos a kórelőzmény és a vizsgálatok alapján tud személyre szabott tájékoztatást adni.
 
 **Mennyi ideig tartanak az implantátumok?**
 

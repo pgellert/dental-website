@@ -109,8 +109,8 @@ Implants may not be suitable for patients with uncontrolled diabetes, active gum
 **How long do dental implants last?**
 With proper care and regular dental visits, implants can last a lifetime. The crown may need replacement after 15-20 years due to normal wear, but the implant itself typically remains permanently integrated.
 
-**Is the implant procedure painful?**
-Most patients report minimal discomfort during and after implant placement. We use local anesthesia during the procedure, and any post-operative discomfort is typically managed with over-the-counter pain medication.
+**Is dental implant treatment painless?**
+Implant placement is performed under local anaesthesia, with the aim of preventing pain during the procedure. You may feel pressure or vibration. Temporary pain or swelling can occur after the anaesthetic wears off, and recovery varies from person to person. At your consultation, your dentist will explain what to expect and how any post-operative discomfort can be managed.
 
 **How do I care for dental implants?**
 Maintain implants like natural teeth with daily brushing, flossing, and regular dental cleanings. We'll provide specific care instructions and recommend special tools if needed.
