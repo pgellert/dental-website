@@ -70,7 +70,7 @@ export default function Services(props) {
 function ServiceImage({ image, title, link }) {
   return (
     <figure className="relative max-w-sm mx-auto">
-      <a href={link} title={title}>
+      <Link href={link} title={title}>
         <Image
           className="brightness-75 rounded-md shadow-sm h-48"
           src={image || carousel2}
@@ -78,7 +78,7 @@ function ServiceImage({ image, title, link }) {
           style={{ width: "100%", objectFit: "cover" }}
           alt={title}
         />
-      </a>
+      </Link>
       <figcaption className="absolute px-4 text-lg text-white bottom-4">
         <h3 className="font-medium tracking-tight uppercase">{title}</h3>
       </figcaption>

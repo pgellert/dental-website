@@ -93,7 +93,7 @@ export const data = {
         title: "Dental Dentures",
         desc: "Get back to eating, talking, and smiling with confidence. Our dental dentures are custom-made to fit your unique needs and restore your natural appearance. Say goodbye to discomfort and hello to a beautiful, functional smile. Schedule your appointment today.",
         icon: <FontAwesomeIcon icon={faTooth} />,
-        link: "/fogimplantatum-gyor",
+        link: "/contact-us",
         image: dentures,
       },
       {
@@ -172,9 +172,9 @@ export const data = {
       },
       {
         title: "Műfogsor",
-        desc: "A fogászati sürgősségi esetek bármikor, bárhol előfordulhatnak. Ilyenkor sürgősségi fogászatunk készen áll, hogy azonnali, hatékony fogorvosi ellátást nyújtson Önnek, hogy újra jobban érezze magát. Legyen szó súlyos fájdalomról, törött fogról vagy bármilyen más sürgős fogászati problémáról, tapasztalt fogorvosi csapatunk készen áll, hogy segítsen. Ne szenvedjen feleslegesen – ha sürgősségi fogászati ellátásra van szüksége, azonnal lépjen kapcsolatba velünk, és segítünk, hogy gyorsan jobban érezze magát.",
+        desc: "A kivehető műfogsor a hiányzó fogak pótlásának egyik lehetősége. Kérjen időpontot konzultációra, ha szeretné átbeszélni a fogpótlási lehetőségeket.",
         icon: <FontAwesomeIcon icon={faTooth} />,
-        link: "/fogimplantatum-gyor",
+        link: "/contact-us",
         image: dentures,
       },
       {
@@ -269,7 +269,7 @@ export const data = {
         title: "Zahnprothese",
         desc: "Kehren Sie wieder zu essen, zu reden und mit Zuversicht zu lächeln. Unsere Zahnersatz sind maßgeschneidert, um Ihren besonderen Bedürfnissen zu entsprechen und Ihr natürliches Erscheinungsbild wiederherzustellen. Verabschieden Sie sich von Beschwerden und Hallo zu einem schönen, funktionalen Lächeln. Planen Sie noch heute Ihren Termin.",
         icon: <FontAwesomeIcon icon={faTooth} />,
-        link: "/fogimplantatum-gyor",
+        link: "/contact-us",
         image: dentures,
       },
       {

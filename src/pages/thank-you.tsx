@@ -23,7 +23,7 @@ export default function Home() {
 
   return (
     <div>
-      <BasePage title={content.thank_you} meta_description={content.thank_you}>
+      <BasePage title={content.thank_you} meta_description={content.thank_you} noIndex>
         <div className="w-full h-full items-center">
           <h1 className="text-center font-bold p-16 text-2xl">
             {content.form_submitted}

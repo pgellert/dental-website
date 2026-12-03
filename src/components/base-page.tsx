@@ -21,9 +21,11 @@ export default function BasePage({
   meta_description,
   children,
   includeSchema = false,
+  noIndex = false,
 }) {
   const { asPath, locale, locales } = useRouter()
   const content = data[locale]
+  const pagePath = asPath.split(/[?#]/, 1)[0]
 
   const gtm_id = process.env["NEXT_PUBLIC_GTM_ID"] || "GTM-P8PLXT8"
 
@@ -92,13 +94,18 @@ export default function BasePage({
           <></>
         )}
         <meta name="keywords" content={content.keywords} />
-        {locales.map((loc) => {
+        {noIndex ? (
+          <meta name="robots" content="noindex" />
+        ) : (
+          <link rel="canonical" href={urlForLocale(pagePath, locale)} />
+        )}
+        {!noIndex && locales.map((loc) => {
           return (
             <link
               key={loc}
               rel="alternate"
               hrefLang={loc}
-              href={urlForLocale(asPath, loc)}
+              href={urlForLocale(pagePath, loc)}
             />
           )
         })}

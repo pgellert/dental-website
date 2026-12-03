@@ -6,7 +6,15 @@ const config = {
   generateIndexSitemap: false,
   exclude: [
     '*404',
+    '/thank-you',
+    '/*/thank-you',
   ],
+  additionalPaths: async (config) =>
+    Promise.all(
+      ["/en", "/de", "/en/contact-us", "/de/contact-us"].map((path) =>
+        config.transform(config, path)
+      )
+    ),
   // Note: alternateRefs don't work for path-based multilanguage sites, because, 
   // for example, if we use this config from below, it will generate incorrect 
   // alternate tags. For example, it will create a reference from /en/dental-services 
@@ -30,7 +38,7 @@ const config = {
   
   transform: async (config, path) => {
     // Generate alternate refs manually
-    alternateRefs = [
+    const alternateRefs = [
       { hreflang: "hu", href: generateAlternateRef(path, "hu"), hrefIsAbsolute: true },
       { hreflang: "en", href: generateAlternateRef(path, "en"), hrefIsAbsolute: true },
       { hreflang: "de", href: generateAlternateRef(path, "de"), hrefIsAbsolute: true },
@@ -51,7 +59,7 @@ module.exports = config
 
 function generateAlternateRef(path, locale) {
   // Note: here we assume that language locales are 2 characters
-  const pathWithoutLanguagePrefix = path.replace(/^\/\w{2}\//, "/")
+  const pathWithoutLanguagePrefix = path.replace(/^\/(en|de)(?=\/|$)/, "") || "/"
   return generateLocalUrl(pathWithoutLanguagePrefix, locale)
 }
 
