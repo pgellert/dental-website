@@ -1,6 +1,5 @@
 import { useEffect } from "react"
 
-import { initCarousels } from "flowbite"
 import Image from "next/image"
 
 export function ImageSlider({ images, indicators, slide, objectFit }) {
@@ -37,7 +36,14 @@ function height() {
 
 function Carousel({ images, indicators, slide, objectFit }) {
   useEffect(() => {
-    initCarousels()
+    let active = true
+    void import("flowbite").then(({ initCarousels }) => {
+      if (active) initCarousels()
+    })
+
+    return () => {
+      active = false
+    }
   }, [images])
 
   return (
