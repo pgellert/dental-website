@@ -3,7 +3,8 @@ import React from "react"
 import { GoogleMap, MarkerF, LoadScriptNext } from "@react-google-maps/api"
 
 const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
-const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=47.6663%2C17.6449"
+export const clinicDirectionsUrl =
+  "https://www.google.com/maps/dir/?api=1&destination=47.6663%2C17.6449&destination_place_id=ChIJpw5ysHbAa0cRda-ezVPzaq0"
 
 const center = { lat: 47.6663, lng: 17.6449 }
 
@@ -20,7 +21,7 @@ export default function PeridentMap({ className, defer = false }) {
   if (!mapsApiKey) {
     return (
       <div className={className}>
-        <a href={directionsUrl} className="text-sky-700 underline">
+        <a href={clinicDirectionsUrl} className="text-sky-700 underline">
           Perident · Google Maps
         </a>
       </div>

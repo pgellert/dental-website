@@ -6,7 +6,7 @@ import Link from "next/link"
 import { useRouter } from "next/router"
 
 import BasePage from "@components/base-page"
-import PeridentMap from "@components/google-map"
+import PeridentMap, { clinicDirectionsUrl } from "@components/google-map"
 import { global_data } from "@content/global"
 import { data } from "@content/pages/contact-us"
 
@@ -92,6 +92,12 @@ function Content({ content, global_content }) {
               <p className="leading-tight text-gray-700">
                 9024 GYŐR, Nagy Imre út 93, {content.hungary}
               </p>
+              <a
+                href={clinicDirectionsUrl}
+                className="mt-2 inline-block text-sky-700 underline"
+              >
+                {content.directions}
+              </a>
             </div>
             <hr className="my-4"></hr>
             <div>
