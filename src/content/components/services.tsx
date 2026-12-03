@@ -28,6 +28,7 @@ export const data = {
     bullets: [
       {
         title: "Implants",
+        linkLabel: "Dental implants in Győr",
         desc: "Dental implants function like natural teeth, are aesthetically pleasing, durable, convenient, and help maintain jawbone health, making them a good option for those seeking a long-term solution for missing teeth.",
         icon: <FontAwesomeIcon icon={faTooth} />,
         link: "/fogimplantatum-gyor",
@@ -116,6 +117,7 @@ export const data = {
     bullets: [
       {
         title: "Implantátum",
+        linkLabel: "Fogimplantátum Győrben",
         desc: "A fogászati implantátumok úgy működnek, mint a természetes fogak, esztétikusak, tartósak, kényelmesek és segítenek megőrizni az állcsontok egészségét, így jó választás azok számára, akik hosszú távú megoldást keresnek hiányzó fogakra.",
         icon: <FontAwesomeIcon icon={faTooth} />,
         link: "/fogimplantatum-gyor",
@@ -204,6 +206,7 @@ export const data = {
     bullets: [
       {
         title: "Implantate",
+        linkLabel: "Zahnimplantate in Győr",
         desc: "Zahnimplantate funktionieren wie natürliche Zähne, sind ästhetisch ansprechend, langlebig, praktisch und tragen zur Gesunderhaltung des Kieferknochens bei, was sie zu einer guten Option für diejenigen macht, die eine langfristige Lösung für fehlende Zähne suchen.",
         icon: <FontAwesomeIcon icon={faTooth} />,
         link: "/fogimplantatum-gyor",

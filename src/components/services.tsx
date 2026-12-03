@@ -54,7 +54,7 @@ export default function Services(props) {
                   {item.desc}
                 </p>
                 <LearnMore
-                  text={content.learn_more}
+                  text={item.linkLabel ?? content.learn_more}
                   link={item.link}
                   title={item.title}
                 />
