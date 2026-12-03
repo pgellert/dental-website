@@ -2,6 +2,9 @@ import React from "react"
 
 import { GoogleMap, MarkerF, LoadScriptNext } from "@react-google-maps/api"
 
+const mapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+const directionsUrl = "https://www.google.com/maps/dir/?api=1&destination=47.6663%2C17.6449"
+
 const center = { lat: 47.6663, lng: 17.6449 }
 
 export default function PeridentMap({ className, defer = false }) {
@@ -14,10 +17,20 @@ export default function PeridentMap({ className, defer = false }) {
     return () => clearTimeout(timeOut)
   }, [defer])
 
+  if (!mapsApiKey) {
+    return (
+      <div className={className}>
+        <a href={directionsUrl} className="text-sky-700 underline">
+          Perident · Google Maps
+        </a>
+      </div>
+    )
+  }
+
   return (
     showMap && (
       <LoadScriptNext
-        googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}
+        googleMapsApiKey={mapsApiKey}
         preventGoogleFontsLoading={true}
       >
         <GoogleMap zoom={16} center={center} mapContainerClassName={className}>
