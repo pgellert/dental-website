@@ -10,6 +10,7 @@ import Footer from "@components/footer"
 import Navbar from "@components/navbar"
 import { data } from "@content/components/base-page"
 import { data as testimonials } from "@content/components/testimonials"
+import { clinicHours } from "lib/clinic-hours"
 import { generateLocalUrl } from "lib/domain"
 
 import { ScrollToTopButton } from "./scroll-up-button"
@@ -212,38 +213,16 @@ const structured_data = {
     longitude: "17.6449",
   },
   priceRange: "$$",
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Monday",
-      opens: "08:00",
-      closes: "15:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Tuesday",
-      opens: "14:00",
-      closes: "19:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Wednesday",
-      opens: "08:00",
-      closes: "15:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Thursday",
-      opens: "14:00",
-      closes: "19:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Friday",
-      opens: "08:00",
-      closes: "13:00",
-    },
-  ],
+  openingHoursSpecification: clinicHours.flatMap((entry) =>
+    "opens" in entry
+      ? [{
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: entry.day[0].toUpperCase() + entry.day.slice(1),
+          opens: entry.opens,
+          closes: entry.closes,
+        }]
+      : [],
+  ),
   review: testimonials["hu"].testimonials.map((item) => ({
     "@type": "Review",
     author: {

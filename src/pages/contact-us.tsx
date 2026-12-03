@@ -10,6 +10,7 @@ import PeridentMap, { clinicDirectionsUrl } from "@components/google-map"
 import { global_data } from "@content/global"
 import { data } from "@content/pages/contact-us"
 
+import { clinicHours } from "../../lib/clinic-hours"
 import { fieldLimits, isValidContactEmail } from "../../lib/contact-form"
 
 export default function Home() {
@@ -132,7 +133,7 @@ function Content({ content, global_content }) {
                     </label>
                     <input
                       onChange={(e) => setName(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
+                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                       id="name"
                       name="name"
                       autoComplete="name"
@@ -148,7 +149,7 @@ function Content({ content, global_content }) {
                     </label>
                     <input
                       onChange={(e) => setEmail(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
+                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                       id="email"
                       name="email"
                       autoComplete="email"
@@ -164,7 +165,7 @@ function Content({ content, global_content }) {
                     </label>
                     <input
                       onChange={(e) => setPhone(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
+                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                       id="tel"
                       name="phone"
                       autoComplete="tel"
@@ -180,7 +181,7 @@ function Content({ content, global_content }) {
                     </label>
                     <textarea
                       onChange={(e) => setMessage(e.target.value)}
-                      className="resize-y min-h-[100px] placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
+                      className="resize-y min-h-[100px] placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
                       id="message"
                       name="message"
                       maxLength={fieldLimits.message}
@@ -205,48 +206,16 @@ function Content({ content, global_content }) {
                 {global_content.opening_hours.title}
               </h2>
               <ul className="list-inside list-disc leading-normal text-gray-700">
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.monday}:
-                  </span>{" "}
-                  8:00–15:00
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.tuesday}:
-                  </span>{" "}
-                  14:00–19:00
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.wednesday}:
-                  </span>{" "}
-                  8:00–15:00
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.thursday}:
-                  </span>{" "}
-                  14:00–19:00
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.friday}:
-                  </span>{" "}
-                  8:00–13:00
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.saturday}:
-                  </span>{" "}
-                  {global_content.opening_hours.closed}
-                </li>
-                <li>
-                  <span className="font-semibold">
-                    {global_content.opening_hours.sunday}:
-                  </span>{" "}
-                  {global_content.opening_hours.closed}
-                </li>
+                {clinicHours.map((entry) => (
+                  <li key={entry.day}>
+                    <span className="font-semibold">
+                      {global_content.opening_hours[entry.day]}:
+                    </span>{" "}
+                    {"opens" in entry
+                      ? `${entry.opens.replace(/^0/, "")}–${entry.closes}`
+                      : global_content.opening_hours.closed}
+                  </li>
+                ))}
               </ul>
             </div>
             <hr className="mt-4 mb-6"></hr>

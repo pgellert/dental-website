@@ -6,6 +6,7 @@ import { useRouter } from "next/router"
 import { data } from "@content/components/footer"
 import { global_data } from "@content/global"
 
+import { clinicHours } from "lib/clinic-hours"
 import Container from "./container"
 
 export default function Footer(props) {
@@ -46,34 +47,15 @@ export default function Footer(props) {
                 </h3>
                 <table className="w-full table-auto items-center">
                   <tbody>
-                    <OpeningsRow
-                      day={global_content.opening_hours.monday}
-                      times="8:00-15:00"
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.tuesday}
-                      times="14:00-19:00"
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.wednesday}
-                      times="8:00-15:00"
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.thursday}
-                      times="14:00-19:00"
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.friday}
-                      times="8:00-13:00"
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.saturday}
-                      times={global_content.opening_hours.closed}
-                    />
-                    <OpeningsRow
-                      day={global_content.opening_hours.sunday}
-                      times={global_content.opening_hours.closed}
-                    />
+                    {clinicHours.map((entry) => (
+                      <OpeningsRow
+                        key={entry.day}
+                        day={global_content.opening_hours[entry.day]}
+                        times={"opens" in entry
+                          ? `${entry.opens.replace(/^0/, "")}-${entry.closes}`
+                          : global_content.opening_hours.closed}
+                      />
+                    ))}
                   </tbody>
                 </table>
               </div>
