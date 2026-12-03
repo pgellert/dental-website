@@ -244,26 +244,13 @@ const structured_data = {
       closes: "13:00",
     },
   ],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: 5.0,
-    reviewCount: testimonials["hu"].testimonials.length,
-  },
-  review: [
-    testimonials["hu"].testimonials.map((item, index) => ({
-      "@type": "Review",
-      author: {
-        "@type": "Person",
-        name: item.name,
-      },
-      datePublished: item.date,
-      reviewBody: item.text,
-      reviewRating: {
-        "@type": "Rating",
-        worstRating: 1,
-        bestRating: 5,
-        ratingValue: 5,
-      },
-    })),
-  ],
+  review: testimonials["hu"].testimonials.map((item) => ({
+    "@type": "Review",
+    author: {
+      "@type": "Person",
+      name: item.name,
+    },
+    datePublished: item.date,
+    reviewBody: item.text,
+  })),
 }
