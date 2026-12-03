@@ -1,8 +1,8 @@
 export const data = {
   en: {
-    title: "Dentist Gyor | PERIDENT | Implantology and Dental Clinic",
+    title: "Dentist in Győr | Perident Dental Clinic",
     meta_description:
-      "Gyor's premier dental clinic since 2000. Over 150 satisfied German-speaking patients. Book now!",
+      "Looking for a dentist in Győr? Meet Dr. Szabolcs Peresztegi and explore dental treatments at Perident. Call or message us to request an appointment.",
     services: {
       title: "Dental Treatments",
     },
@@ -26,9 +26,9 @@ export const data = {
     },
   },
   hu: {
-    title: "Fogorvos Győr | PERIDENT | Implantológia és Esztétikai Fogászat",
+    title: "Fogorvos Győrben | Perident Fogászat · Időpontkérés",
     meta_description:
-      "Fogorvos Győr & Implantológia & Röntgen & Inlay & Onlay & Fogfehérítés & Fogászat Győr. Hívjon minket!",
+      "Fogorvost keres Győrben? Ismerje meg Dr. Peresztegi Szabolcsot és a Perident Fogászatot. Kérjen időpontot telefonon, vagy írjon nekünk.",
     services: {
       title: "Fogászati kezeléseink",
     },
@@ -52,9 +52,9 @@ export const data = {
     },
   },
   de: {
-    title: "Zahnarzt Györ | PERIDENT Implantologie und Zahnklinik",
+    title: "Zahnarzt in Győr | Perident Zahnklinik",
     meta_description:
-      "Seit 2000 Györs führende Zahnklinik. Über 150 zufriedene deutschsprachige Patienten. Buchen Sie jetzt!",
+      "Sie suchen einen Zahnarzt in Győr? Lernen Sie Dr. Szabolcs Peresztegi und die Behandlungen der Perident Zahnklinik kennen. Rufen Sie uns an oder schreiben Sie uns.",
     services: {
       title: "Zahnärztliche Behandlungen",
     },
