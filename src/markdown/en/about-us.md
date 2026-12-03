@@ -1,10 +1,10 @@
-## Welcome dear future patient!
+# Dr Szabolcs Peresztegi, dentist in Győr
 
 I warmly welcome you to our website!
 
 <div style="display: flex; justify-content: center;">
     <img src='/img/DR-Peresztegi-Szabolcs.jpeg' style="display:block;
-    margin:auto;" alt=""/>
+    margin:auto;" alt="Dr Szabolcs Peresztegi, dentist in Győr"/>
 </div>
 
 I am Dr. Szabolcs Peresztegi. I started practicing dentistry in 1997. I opened my private dental practice in 2000, in Győr, under the name Perident. I specialize in dental and oral diseases, dental restorations, implantology, and conservation dentistry.

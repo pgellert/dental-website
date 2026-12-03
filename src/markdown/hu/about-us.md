@@ -1,10 +1,10 @@
-## Kedves leendő páciensünk!
+# Dr. Peresztegi Szabolcs fogorvos Győrben
 
 Szeretettel köszöntöm Önt weboldalunkon!
 
 <div style="display: flex; justify-content: center;">
     <img src='/img/DR-Peresztegi-Szabolcs.jpeg' style="display:block;
-    margin:auto;" alt=""/>
+    margin:auto;" alt="Dr. Peresztegi Szabolcs fogorvos Győrben"/>
 </div>
 
 Dr. Peresztegi Szabolcs vagyok. A fogorvosi praktizálást 1997-ben kezdtem el. Fogászati magánrendelőmet 2000-ben nyitottam meg, Győrben, Perident néven. Fog és szájbetegségekre, fogpótlásokra, implantológiára, és konzerválófogászatra specializálódtam.

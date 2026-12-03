@@ -4,19 +4,19 @@ import { markdownContent } from "lib/markdown"
 
 const data = {
   en: {
-    title: "About us | Perident Dentistry",
+    title: "Dr Szabolcs Peresztegi, dentist in Győr | Perident",
     meta_description:
-      "Looking for dental services? Our team of dental professionals offer a wide range of services to help you maintain your oral health. From teeth cleaning and whitening to more complex procedures, we're here to help. Contact us today to schedule a consultation.",
+      "Meet Dr Szabolcs Peresztegi at Perident Dentistry in Győr. Read about his professional background and experience in dental implantology.",
   },
   hu: {
-    title: "Rólunk | Perident Fogászat",
+    title: "Dr. Peresztegi Szabolcs fogorvos Győrben | Perident",
     meta_description:
-      "Fogászati kezelésre van szüksége? Fogorvosi csapatunk széles körű szolgáltatást nyújt, hogy segítsen megőrizni szája egészségét. A fogtisztítástól és fehérítéstől a bonyolultabb eljárásokig itt vagyunk, hogy segítsünk. Vegye fel velünk a kapcsolatot még ma, hogy időpontot egyeztethessünk.",
+      "Ismerje meg Dr. Peresztegi Szabolcsot, a győri Perident Fogászat fogorvosát, szakmai pályáját és implantológiai tapasztalatát.",
   },
   de: {
-    title: "Über uns | Zahnarztpraxis Perident",
+    title: "Dr. Szabolcs Peresztegi, Zahnarzt in Győr | Perident",
     meta_description:
-      "Suchen Sie nach zahnärztlichen Leistungen? Unser Team von Zahnärzten bietet eine breite Palette von Dienstleistungen an, um Sie bei der Erhaltung Ihrer Mundgesundheit zu unterstützen. Von der Zahnreinigung und Aufhellung bis hin zu komplexeren Verfahren sind wir hier, um zu helfen. Kontaktieren Sie uns noch heute, um einen Beratungstermin zu vereinbaren.",
+      "Lernen Sie Dr. Szabolcs Peresztegi von der Zahnarztpraxis Perident in Győr und seinen beruflichen Werdegang in der Implantologie kennen.",
   },
 }
 
