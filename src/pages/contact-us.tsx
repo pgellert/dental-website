@@ -121,13 +121,15 @@ function Content({ content, global_content }) {
                     {global_content.contact.enquire}
                   </legend>
                   <div className="items-baseline mb-4">
-                    <label className="block text-gray-700 text-sm font-semibold mb-2">
+                    <label htmlFor="name" className="block text-gray-700 text-sm font-semibold mb-2">
                       {global_content.contact.name}
                     </label>
                     <input
                       onChange={(e) => setName(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="name"
+                      name="name"
+                      autoComplete="name"
                       maxLength={fieldLimits.name}
                       required
                       type="text"
@@ -135,13 +137,15 @@ function Content({ content, global_content }) {
                     />
                   </div>
                   <div className="items-baseline mb-5">
-                    <label className="block text-gray-700 text-sm font-semibold mb-2">
+                    <label htmlFor="email" className="block text-gray-700 text-sm font-semibold mb-2">
                       {global_content.contact.email}
                     </label>
                     <input
                       onChange={(e) => setEmail(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="email"
+                      name="email"
+                      autoComplete="email"
                       maxLength={fieldLimits.email}
                       required
                       type="email"
@@ -149,13 +153,15 @@ function Content({ content, global_content }) {
                     />
                   </div>
                   <div className="items-baseline mb-5">
-                    <label className="block text-gray-700 text-sm font-semibold mb-2">
+                    <label htmlFor="tel" className="block text-gray-700 text-sm font-semibold mb-2">
                       {global_content.contact.phone}
                     </label>
                     <input
                       onChange={(e) => setPhone(e.target.value)}
                       className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="tel"
+                      name="phone"
+                      autoComplete="tel"
                       maxLength={fieldLimits.phone}
                       required
                       type="tel"
@@ -163,13 +169,14 @@ function Content({ content, global_content }) {
                     />
                   </div>
                   <div className="items-baseline mb-5">
-                    <label className="block text-gray-700 text-sm font-semibold mb-2">
+                    <label htmlFor="message" className="block text-gray-700 text-sm font-semibold mb-2">
                       {global_content.contact.message}
                     </label>
                     <textarea
                       onChange={(e) => setMessage(e.target.value)}
                       className="resize-y min-h-[100px] placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-0 focus:border-sky-200"
                       id="message"
+                      name="message"
                       maxLength={fieldLimits.message}
                       placeholder={global_content.contact.message_hint}
                     />
