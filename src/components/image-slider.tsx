@@ -17,7 +17,7 @@ function CarouselItem({ image, priority, alt, isFirst, objectFitStyle }) {
       data-carousel-item={isFirst ? "active" : ""}
     >
       <Image
-        className={`bg-black absolute brightness-90 block w-full ${height()} -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2`}
+        className={`absolute block w-full ${height()} -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2 ${objectFitStyle === "cover" ? "bg-black brightness-90" : ""}`}
         src={image}
         sizes="100vw"
         style={{ width: "100%", objectFit: objectFitStyle }}

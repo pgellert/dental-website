@@ -67,12 +67,14 @@ const localizedImages = Object.fromEntries(
 export default function Gallery() {
   const { locale } = useRouter()
   return (
-    <div className="w-full lg:w-1/3 mx-auto">
-      <ImageSlider
-        images={localizedImages[locale]}
-        indicators={false}
-        objectFit="contain"
-      />
+    <div className="mx-auto max-w-xl px-5">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+        <ImageSlider
+          images={localizedImages[locale]}
+          indicators={false}
+          objectFit="contain"
+        />
+      </div>
     </div>
   )
 }
