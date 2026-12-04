@@ -25,13 +25,13 @@ export const global_data = {
   hu: {
     title: "PERIDENT Fogászat Győr",
     contact: {
-      enquire: "Érdeklődni",
+      enquire: "Írjon nekünk",
       name: "Név",
       email: "E-mail",
       message: "Üzenet",
       phone: "Telefon",
-      message_hint: "Van egy kérdésem...",
-      send: "Küld",
+      message_hint: "Például: időpontot szeretnék kérni…",
+      send: "Üzenet küldése",
     },
     opening_hours: {
       title: "Nyitvatartási idő",

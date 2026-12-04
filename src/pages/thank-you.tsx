@@ -9,7 +9,7 @@ const data = {
   },
   hu: {
     thank_you: "Köszönjük!",
-    form_submitted: "Köszönjük! Űrlap beküldve",
+    form_submitted: "Köszönjük, megkaptuk az üzenetét.",
   },
   de: {
     thank_you: "Dankeschön!",

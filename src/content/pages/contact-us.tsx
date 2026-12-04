@@ -15,17 +15,17 @@ export const data = {
   },
   hu: {
     invalid_fields: "Kérjük, ellenőrizze a nevét, telefonszámát és e-mail-címét.",
-    send_error: "Az üzenet elküldését nem sikerült megerősíteni. Kérjük, próbálja újra, vagy hívjon minket.",
+    send_error: "Nem tudjuk biztosan, hogy megérkezett-e az üzenete. Próbálja újra, vagy hívjon minket.",
     meta_title: "Fogászati időpontfoglalás Győr | Perident",
     meta_description:
-      "Fogászati kezelésre van szüksége? Fogorvosi csapatunk széles körű szolgáltatást nyújt, hogy segítsen megőrizni szája egészségét. A fogtisztítástól és fehérítéstől a bonyolultabb eljárásokig itt vagyunk, hogy segítsünk. Vegye fel velünk a kapcsolatot még ma, hogy időpontot egyeztethessünk.",
-    contact_us: "Forduljon hozzánk",
+      "Kérjen időpontot a győri Perident Fogászat rendelőjébe telefonon vagy űrlapon. Címünk: 9024 Győr, Nagy Imre út 93.",
+    contact_us: "Kapcsolat és időpontkérés",
     our_address: "Címünk",
     directions: "Útvonaltervezés a Google Térképen",
     hungary: "Magyarország",
     praxis: "Rendelő",
     subtitle:
-      "Kérdése van? El szeretne jönni egy ingyenes konzultációra? Hívjon minket, vagy érdeklődjön alább.",
+      "Ha kérdése van vagy időpontot szeretne, hívjon minket vagy írjon az űrlapon.",
   },
   de: {
     invalid_fields: "Bitte prüfen Sie Ihren Namen, Ihre Telefonnummer und Ihre E-Mail-Adresse.",

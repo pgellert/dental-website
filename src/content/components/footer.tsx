@@ -14,16 +14,16 @@ export const data = {
   },
   hu: {
     description:
-      "Magas kvalitású szakembereink a legjobbat nyújtják Önnek! Barátságos, kényelmes környezetben várjuk Önt rendelőnkben!",
+      "Dr. Peresztegi Szabolcs fogorvosi rendelője Győrben.",
     links: {
-      title: "Hasznos Linkek",
+      title: "Hasznos linkek",
       home: "Főoldal",
       about_us: "Rólunk",
       dental_services: "Fogászati kezelések",
-      contact_us: "Időpontfoglalás",
+      contact_us: "Időpontkérés",
       privacy_policy: "Adatvédelmi irányelvek",
     },
-    contact: "Forduljon hozzánk",
+    contact: "Kapcsolat",
   },
   de: {
     description:
