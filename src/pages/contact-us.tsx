@@ -1,7 +1,5 @@
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 
-import { faUserDoctor } from "@fortawesome/free-solid-svg-icons"
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import Link from "next/link"
 import { useRouter } from "next/router"
 
@@ -13,215 +11,263 @@ import { data } from "@content/pages/contact-us"
 import { clinicHours } from "../../lib/clinic-hours"
 import { fieldLimits, isValidContactEmail } from "../../lib/contact-form"
 
-export default function Home() {
+const clinicPhone = "+36 20 567 5678"
+const clinicPhoneLink = "tel:+36205675678"
+const linkStyle =
+  "rounded-sm text-sky-800 underline underline-offset-2 hover:text-sky-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+const fieldStyle =
+  "w-full rounded-md border border-gray-400 bg-white px-3 py-2 text-base text-gray-900 shadow-sm focus:border-sky-700 focus:ring-2 focus:ring-sky-600"
+const labelStyle = "mb-1.5 block text-sm font-semibold text-gray-800"
+
+export default function ContactPage() {
   const { locale } = useRouter()
   const content = data[locale]
-  const global_content = global_data[locale]
+  const global = global_data[locale]
 
   return (
-    <div>
-      <BasePage
-        title={content.meta_title}
-        meta_description={content.meta_description}
-      >
-        <Content content={content} global_content={global_content} />
-      </BasePage>
-    </div>
+    <BasePage
+      title={content.meta_title}
+      meta_description={content.meta_description}
+    >
+      <div className="mx-auto max-w-5xl px-5 pb-12 pt-3 sm:px-8 lg:pt-8">
+        <h1 className="max-w-2xl text-balance text-3xl font-semibold leading-tight tracking-tight text-gray-900 md:text-4xl">
+          {content.contact_us}
+        </h1>
+        <a
+          href={clinicPhoneLink}
+          className="mt-4 inline-flex min-h-[44px] touch-manipulation items-center gap-2 rounded-md border border-sky-700 px-4 py-2 font-semibold text-sky-800 hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+        >
+          {content.call}{" "}
+          <span className="whitespace-nowrap">{clinicPhone}</span>
+        </a>
+        <div className="mt-6 grid items-start gap-8 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-14">
+          <EnquiryForm content={content} contact={global.contact} />
+          <aside className="space-y-5 border-t border-gray-200 pt-5 text-gray-700 md:border-l md:border-t-0 md:pl-6 md:pt-1 lg:pl-8">
+            <section>
+              <h2 className="mb-1 font-semibold text-gray-900">
+                {content.our_address}
+              </h2>
+              <p>9024 Győr, Nagy Imre út 93.</p>
+              <a
+                href={clinicDirectionsUrl}
+                className={`inline-flex min-h-[44px] items-center ${linkStyle}`}
+              >
+                {content.directions}
+              </a>
+            </section>
+            <section>
+              <h2 className="mb-2 font-semibold text-gray-900">
+                {global.opening_hours.title}
+              </h2>
+              <dl className="max-w-xs space-y-1 text-sm">
+                {clinicHours.map((entry) => (
+                  <div className="flex justify-between gap-3" key={entry.day}>
+                    <dt>{global.opening_hours[entry.day]}</dt>
+                    <dd className="tabular-nums">
+                      {"opens" in entry
+                        ? `${entry.opens.replace(/^0/, "")}–${entry.closes}`
+                        : global.opening_hours.closed}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+            <section>
+              <h2 className="font-semibold text-gray-900">
+                {global.contact.email}
+              </h2>
+              <a
+                href="mailto:perident1@gmail.com"
+                className={`inline-flex min-h-[44px] items-center ${linkStyle}`}
+              >
+                perident1@gmail.com
+              </a>
+            </section>
+            <PeridentMap className="h-56 w-full rounded-md" defer />
+          </aside>
+        </div>
+      </div>
+    </BasePage>
   )
 }
 
-function Content({ content, global_content }) {
+function EnquiryForm({ content, contact }) {
   const router = useRouter()
-
-  const [name, setName] = useState("")
-  const [email, setEmail] = useState("")
-  const [phone, setPhone] = useState("")
-  const [message, setMessage] = useState("")
-
+  const implantConsultation = router.query?.request === "implant"
   const [error, setError] = useState("")
-  const [sending, setSending] = useState(false)
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle")
+  const submissionStarted = useRef(false)
 
-  async function handleOnSubmit(e) {
-    e.preventDefault()
-    if (!name.trim() || !phone.trim() || !isValidContactEmail(email)) {
+  async function handleOnSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (submissionStarted.current) return
+
+    const formData = new FormData(event.currentTarget)
+    const name = String(formData.get("name")).trim()
+    const phone = String(formData.get("phone")).trim()
+    const email = String(formData.get("email")).trim()
+    const message = String(formData.get("message")).trim()
+
+    if (!name || !phone || (email && !isValidContactEmail(email))) {
       setError(content.invalid_fields)
       return
     }
 
+    submissionStarted.current = true
     setError("")
-    setSending(true)
+    setStatus("sending")
     try {
       const response = await fetch("/api/form-submit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, message, locale: router.locale }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          locale: router.locale,
+          request: implantConsultation ? "implant" : undefined,
+        }),
       })
-      if (!response.ok) {
-        setError(content.send_error)
-        return
-      }
+      if (!response.ok) throw new Error("Unconfirmed submission")
     } catch {
+      submissionStarted.current = false
       setError(content.send_error)
+      setStatus("idle")
       return
-    } finally {
-      setSending(false)
     }
-    router.push("/thank-you")
+
+    setStatus("sent")
+    // Keep the inline confirmation available if navigation fails after delivery.
+    void router.push("/thank-you").catch(() => {})
   }
 
   return (
-    <>
-      <div className="w-full justify-evenly md:flex">
-        <div className="px-8 py-4 xl:p-0">
-          <div>
-            <div className="text-center">
-              <h1 className="mb-6 text-3xl font-bold text-sky-500">
-                {content.contact_us}
-              </h1>
-              <p className="font-medium italic leading-tight text-gray-700">
-                {content.subtitle}
-              </p>
-            </div>
-            <FontAwesomeIcon
-              icon={faUserDoctor}
-              className="my-10 h-8 w-full text-center text-sky-500 drop-shadow-sm"
-            />
-            <div>
-              <h2 className="mb-1 text-lg font-semibold text-sky-500">
-                {content.our_address}
-              </h2>
-              <p className="leading-tight text-gray-700">
-                9024 GYŐR, Nagy Imre út 93, {content.hungary}
-              </p>
-              <a
-                href={clinicDirectionsUrl}
-                className="mt-2 inline-block text-sky-700 underline"
-              >
-                {content.directions}
-              </a>
-            </div>
-            <hr className="my-4"></hr>
-            <div>
-              <h2 className="mb-1 text-lg font-semibold text-sky-500">
-                {global_content.contact.email}
-              </h2>
-              <p className="leading-tight text-gray-700 hover:text-gray-500">
-                <Link href="mailto:perident1@gmail.com">
-                  perident1@gmail.com
-                </Link>
-              </p>
-            </div>
-            <hr className="my-4"></hr>
-            <div>
-              <h2 className="mb-1 text-lg font-semibold text-sky-500">
-                {global_content.contact.phone}
-              </h2>
-              <p className="leading-tight text-gray-700 hover:text-gray-500">
-                <Link href="tel:+36-20-567-5678">+36-20-567-5678</Link>
-              </p>
-            </div>
-            <hr className="mt-4 mb-6"></hr>
-            <div>
-              <form id="enquiry" className="scroll-mt-6" onSubmit={handleOnSubmit}>
-                <fieldset disabled={sending}>
-                  <legend className="mb-4 text-lg font-semibold text-sky-500">
-                    {global_content.contact.enquire}
-                  </legend>
-                  <div className="items-baseline mb-4">
-                    <label htmlFor="name" className="block text-gray-700 text-sm font-semibold mb-2">
-                      {global_content.contact.name}
-                    </label>
-                    <input
-                      onChange={(e) => setName(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                      id="name"
-                      name="name"
-                      autoComplete="name"
-                      maxLength={fieldLimits.name}
-                      required
-                      type="text"
-                      placeholder="Nagy Gábor"
-                    />
-                  </div>
-                  <div className="items-baseline mb-5">
-                    <label htmlFor="email" className="block text-gray-700 text-sm font-semibold mb-2">
-                      {global_content.contact.email}
-                    </label>
-                    <input
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                      id="email"
-                      name="email"
-                      autoComplete="email"
-                      maxLength={fieldLimits.email}
-                      required
-                      type="email"
-                      placeholder="gabor@gmail.com"
-                    />
-                  </div>
-                  <div className="items-baseline mb-5">
-                    <label htmlFor="tel" className="block text-gray-700 text-sm font-semibold mb-2">
-                      {global_content.contact.phone}
-                    </label>
-                    <input
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                      id="tel"
-                      name="phone"
-                      autoComplete="tel"
-                      maxLength={fieldLimits.phone}
-                      required
-                      type="tel"
-                      placeholder="+36205675678"
-                    />
-                  </div>
-                  <div className="items-baseline mb-5">
-                    <label htmlFor="message" className="block text-gray-700 text-sm font-semibold mb-2">
-                      {global_content.contact.message}
-                    </label>
-                    <textarea
-                      onChange={(e) => setMessage(e.target.value)}
-                      className="resize-y min-h-[100px] placeholder:italic shadow-sm appearance-none border border-gray-200 rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                      id="message"
-                      name="message"
-                      maxLength={fieldLimits.message}
-                      placeholder={global_content.contact.message_hint}
-                    />
-                  </div>
-                  <div className="">
-                    <button
-                      className="w-full shadow uppercase bg-sky-600 hover:bg-sky-400 focus:shadow-outline focus:outline-none text-white font-bold py-2 px-4 rounded"
-                      type="submit"
-                    >
-                      {global_content.contact.send}
-                    </button>
-                  </div>
-                  {error && <p role="alert">{error}</p>}
-                </fieldset>
-              </form>
-            </div>
-            <hr className="mt-10 mb-4"></hr>
-            <div>
-              <h2 className="mb-1 text-lg font-semibold text-sky-500">
-                {global_content.opening_hours.title}
-              </h2>
-              <ul className="list-inside list-disc leading-normal text-gray-700">
-                {clinicHours.map((entry) => (
-                  <li key={entry.day}>
-                    <span className="font-semibold">
-                      {global_content.opening_hours[entry.day]}:
-                    </span>{" "}
-                    {"opens" in entry
-                      ? `${entry.opens.replace(/^0/, "")}–${entry.closes}`
-                      : global_content.opening_hours.closed}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <PeridentMap className="mt-6 h-56 w-full rounded-md" />
-          </div>
+    <form
+      id="enquiry"
+      method="post"
+      className="scroll-mt-4 rounded-lg border border-sky-200 bg-sky-50/50 p-4 sm:p-6"
+      aria-labelledby="enquiry-heading"
+      aria-describedby="callback-explanation"
+      onSubmit={handleOnSubmit}
+    >
+      <h2 id="enquiry-heading" className="text-xl font-semibold text-gray-900">
+        {implantConsultation
+          ? content.implant_consultation
+          : content.request_callback}
+      </h2>
+      <p
+        id="callback-explanation"
+        className="mt-1.5 text-sm leading-relaxed text-gray-700"
+      >
+        {content.callback_explanation}
+      </p>
+      <fieldset disabled={status !== "idle"} className="mt-4 space-y-4">
+        <div>
+          <label htmlFor="name" className={labelStyle}>
+            {contact.name}
+          </label>
+          <input
+            id="name"
+            name="name"
+            type="text"
+            autoComplete="name"
+            maxLength={fieldLimits.name}
+            required
+            className={fieldStyle}
+          />
         </div>
-      </div>
-    </>
+        <div>
+          <label htmlFor="tel" className={labelStyle}>
+            {contact.phone}
+          </label>
+          <input
+            id="tel"
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={fieldLimits.phone}
+            required
+            className={fieldStyle}
+          />
+        </div>
+        <details>
+          <summary className={`w-fit cursor-pointer py-3 text-sm ${linkStyle}`}>
+            {content.add_details}
+          </summary>
+          <div className="mt-2 space-y-4">
+            <div>
+              <label htmlFor="message" className={labelStyle}>
+                {content.message}{" "}
+                <span className="font-normal">({content.optional})</span>
+              </label>
+              <p
+                id="message-hint"
+                className="mb-1.5 text-sm leading-snug text-gray-700"
+              >
+                {content.message_hint}
+              </p>
+              <textarea
+                id="message"
+                name="message"
+                maxLength={fieldLimits.message}
+                aria-describedby="message-hint"
+                rows={3}
+                className={`${fieldStyle} resize-y`}
+              />
+            </div>
+            <div>
+              <label htmlFor="email" className={labelStyle}>
+                {contact.email}{" "}
+                <span className="font-normal">({content.optional})</span>
+              </label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                spellCheck={false}
+                maxLength={fieldLimits.email}
+                className={fieldStyle}
+              />
+            </div>
+          </div>
+        </details>
+        <button
+          className="min-h-[44px] w-full touch-manipulation rounded-md bg-sky-700 px-4 py-2 font-semibold text-white hover:bg-sky-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 disabled:cursor-default disabled:bg-sky-800"
+          type="submit"
+        >
+          {status === "sending" ? content.sending : content.request_callback}
+        </button>
+      </fieldset>
+      {error && (
+        <p role="alert" className="mt-3 text-sm text-red-800">
+          {error}
+          {error === content.send_error && (
+            <>
+              {" "}
+              <a href={clinicPhoneLink} className={linkStyle}>
+                {clinicPhone}
+              </a>
+            </>
+          )}
+        </p>
+      )}
+      <p
+        role="status"
+        className={status === "sent" ? "mt-3 text-sm text-gray-800" : "sr-only"}
+      >
+        {status === "sent"
+          ? content.sent
+          : status === "sending"
+            ? content.sending
+            : ""}
+      </p>
+      <p className="mt-3 text-sm text-gray-700">
+        <Link href="/privacy-policy" className={linkStyle}>
+          {content.privacy_policy}
+        </Link>
+      </p>
+    </form>
   )
 }

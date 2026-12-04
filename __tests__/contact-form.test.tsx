@@ -12,7 +12,7 @@ jest.mock("@components/google-map", () => () => null)
 jest.mock("next/router", () => ({ useRouter: jest.fn() }))
 
 test("a rejected submission preserves the inquiry and allows a successful retry", async () => {
-  const push = jest.fn()
+  const push = jest.fn().mockResolvedValue(true)
   useRouter.mockReturnValue({ locale: "en", push })
   const originalFetch = global.fetch
   global.fetch = jest

@@ -24,25 +24,28 @@ export default async function handler(req, res) {
   } catch {
     return res.status(400).end()
   }
+  const { name, email = "", phone, locale, message, request } = body ?? {}
+  const fields = { name, email, phone, locale, message }
   if (
-    !body ||
     !Object.entries(fieldLimits).every(
       ([field, limit]) =>
-        typeof body[field] === "string" && body[field].length <= limit,
+        typeof fields[field] === "string" && fields[field].length <= limit,
     ) ||
-    !body.name.trim() ||
-    !body.phone.trim() ||
-    !isValidContactEmail(body.email)
+    !name.trim() ||
+    !phone.trim() ||
+    (request !== undefined && request !== "implant") ||
+    (email !== "" && !isValidContactEmail(email))
   ) {
     return res.status(400).end()
   }
 
-  const message = [
-    `Name: ${body.name}`,
-    `Email: ${body.email}`,
-    `Phone: ${body.phone}`,
-    `Locale: ${body.locale}`,
-    `Message: ${body.message}`,
+  const emailText = [
+    `Name: ${name}`,
+    ...(email ? [`Email: ${email}`] : []),
+    `Phone: ${phone}`,
+    `Locale: ${locale}`,
+    ...(request === "implant" ? ["Téma: Implantációs konzultáció"] : []),
+    `Message: ${message}`,
   ].join("\n")
 
   const params = {
@@ -58,12 +61,12 @@ export default async function handler(req, res) {
       Body: {
         Text: {
           Charset: "UTF-8",
-          Data: message,
+          Data: emailText,
         },
       },
     },
     Source: "forms@fogorvosgyor.hu",
-    ReplyToAddresses: [body.email],
+    ...(email ? { ReplyToAddresses: [email] } : {}),
   }
 
   await sesClient.send(new SendEmailCommand(params))
