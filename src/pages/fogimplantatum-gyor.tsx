@@ -2,6 +2,7 @@ import ServicePage from "@components/service-page"
 import { markdownContent } from "lib/markdown"
 
 import dentalImplants from "../../public/img/dental-implants.jpg"
+import dentistPortrait from "../../public/img/dr-peresztegi-szabolcs-fogorvosi-szek.jpeg"
 
 const data = {
   en: {
@@ -13,9 +14,8 @@ const data = {
   hu: {
     title: "Fogimplantátum Győr | Perident Fogászat",
     meta_description:
-      "Fogimplantátum Győr - Dr. Peresztegi Szabolcs 20+ év tapasztalat, 3D CBCT tervezés, Garancia, Ingyenes konzultáció, Nobel & Straumann implantátum.",
-    image_alt:
-      "Fogimplantátum beültetés Győrben a Perident Fogászat rendelőjében",
+      "Kérjen időpontot ingyenes implantációs konzultációra Dr. Peresztegi Szabolcs győri rendelőjébe.",
+    image_alt: "Dr. Peresztegi Szabolcs a győri Perident rendelőben",
   },
   de: {
     title: "Zahnimplantate in Györ | Zahnarztpraxis Perident",
@@ -32,8 +32,9 @@ export default function Home({ markdown, locale }) {
       title={content.title}
       markdown={markdown}
       meta_description={content.meta_description}
-      image={dentalImplants}
+      image={locale === "hu" ? dentistPortrait : dentalImplants}
       image_alt={content.image_alt}
+      prioritizeContent={locale === "hu"}
     />
   )
 }

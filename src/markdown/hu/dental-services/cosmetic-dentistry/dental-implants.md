@@ -1,10 +1,18 @@
-# Fogimplantátum Győr - Tartós fogpótlás tapasztalt fogorvostól
+# Fogimplantátum Győrben
 
-A fogászati implantátumok Győrben tartós és természetes megjelenésű megoldást kínálnak a hiányzó fogak pótlására. A Perident Fogászat tapasztalt szakemberei modern technológiával dolgoznak, hogy Önnek hosszú távú, kényelmes fogpótlást biztosítsanak, amely javítja a szájhigiéniát és az életminőséget.
+Ha egy vagy több foga hiányzik, az ingyenes konzultáción megbeszéljük, hogy Önnek megfelelő megoldás lehet-e a fogimplantátum.
+
+<p class="not-prose my-6"><a href="/contact-us#enquiry" class="inline-flex min-h-11 items-center justify-center rounded-md bg-sky-700 px-5 py-3 text-center font-semibold leading-snug text-white hover:bg-sky-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700">Implantációs konzultáció kérése</a></p>
+
+[Dr. Peresztegi Szabolcs fogorvos](/about-us) · Perident Fogászat, 9024 Győr, Nagy Imre út 93.
+
+## Ingyenes implantációs konzultáció
+
+Ha az űrlapon jelentkezik, az asszisztensünk felhívja Önt, hogy időpontot egyeztessen. A kezelés árát személyesen beszéljük meg, mielőtt Ön dönt.
 
 ## Mi az a fogászati implantátum?
 
-A fogászati implantátumok titánból készült csavarok, amelyeket sebészeti úton ültetünk be az állcsontba a hiányzó foggyökerek pótlására. Miután az implantátum beépül a csontba (ez az ún. osseointegrációs folyamat), egy egyedileg készített koronát rögzítünk rá, így létrehozva egy teljes értékű, működőképes fogpótlást. Ellentétben a kivehető protézisekkel vagy hidakkal, az implantátumok tartós, természetes hatású megoldást nyújtanak, amely úgy néz ki, úgy érződik, és úgy funkcionál, mint a saját fogai.
+Az implantátum az állcsontba ültetett műgyökér. Ha egyetlen fogat pótolunk, az implantátum beépülése után egy Önnek készített korona kerülhet rá.
 
 ## Az implantátumok előnyei más fogpótlásokkal szemben
 
@@ -32,7 +40,7 @@ A híd készítésekor gyakran le kell csiszolni az ép szomszédos fogakat. Az 
 
 Az implantátumokat úgy kell ápolni, mint a természetes fogakat: rendszeres fogmosás, fogselyem és kontrollvizsgálatok.
 
-## Implantációs lehetőségek a győri Perident Fogászatnál
+## Mit lehet implantátummal pótolni?
 
 **Egyfogas implantátumok:**
 
@@ -58,7 +66,7 @@ Vékonyabb kialakításuknak köszönhetően mini implantátumokat szűkebb cson
 
 Stabil, mégis kivehető megoldás több fog pótlására. A stégprotézis egy fémrögzítéshez (stéghez) kapcsolódó fogsor, amely a hagyományos kivehető protéziseknél jóval stabilabb illeszkedést biztosít, ugyanakkor könnyen eltávolítható és tisztítható. Ideális választás azoknak, akik nem szeretnének véglegesen rögzített pótlást, de fontos számukra a kényelem és a megbízható rögzítés.
 
-## Miért válassza a Perident Fogászatot implantátumokhoz Győrben?
+## Implantáció a győri Perident Fogászatnál
 **Több évtizedes tapasztalat:**
 
 Csapatunk az elmúlt 20 év során több száz implantátumot ültetett be sikeresen. Dr. Peresztegi a budapesti Semmelweis Egyetemen szerzett diplomát, majd két mesterdiplomát szerzett implantológiából a német Westfälische Wilhelms-Universität Münster és az International Medical College képzésein.
@@ -87,85 +95,76 @@ Minden páciens egyéni szájállapota, életstílusa és anyagi lehetőségei a
 
 Részletes utókezelési útmutatást és hosszú távú támogatást nyújtunk, hogy implantátuma akár egy életen át tartson.
 
-**Garancia:**
-
-Munkáinkra teljes körű garanciát vállalunk, hogy Ön hosszú távon is elégedett legyen a fogászati implantátumokkal. Részletes tájékoztatást adunk az implantátumok élettartamáról és a megfelelő utógondozásról, hogy biztosítsuk a tartós és megbízható eredményt.
-
-
-## Az implantáció menete rendelőnkben
+## Hogyan zajlik a fogbeültetés?
 
 1. **Kezdeti konzultáció (1. hét):**
 
-Átfogó vizsgálat, 3D képalkotással a csontsűrűség és az implantációs lehetőségek felmérésére. Átbeszéljük a céljait, válaszolunk kérdéseire, és elkészítjük egyéni kezelési tervét.
+   Átfogó vizsgálat, 3D képalkotással a csontsűrűség és az implantációs lehetőségek felmérésére. Átbeszéljük a céljait, válaszolunk kérdéseire, és elkészítjük egyéni kezelési tervét.
 
 2. **Implantátum behelyezése (2-3. hét):**
 
-A titán implantátum helyi érzéstelenítésben kerül beültetésre az állcsontba. A legtöbb páciens 24-48 órán belül visszatérhet a mindennapi tevékenységeihez.
+   A titán implantátum helyi érzéstelenítésben kerül beültetésre az állcsontba. A legtöbb páciens 24-48 órán belül visszatérhet a mindennapi tevékenységeihez.
 
 3. **Gyógyulási időszak (2-6 hónap):**
 
-Ez idő alatt az implantátum összenő a csonttal (osseointegráció). Ideiglenes pótlásokat biztosítunk, hogy a gyógyulási idő alatt is esztétikus maradjon a mosolya.
+   Ez idő alatt az implantátum összenő a csonttal (osseointegráció). Ideiglenes pótlásokat biztosítunk, hogy a gyógyulási idő alatt is esztétikus maradjon a mosolya.
 
 4. **Felépítmény elhelyezése (3-6. hónap):**
 
-A sikeres gyógyulás után egy kis csatlakozó elem (felépítmény) kerül az implantátumra, amely megtartja a végleges koronát.
+   A sikeres gyógyulás után egy kis csatlakozó elem (felépítmény) kerül az implantátumra, amely megtartja a végleges koronát.
 
 5. **Végleges korona elkészítése (4-7. hónap):**
 
-Digitális lenyomat alapján készítjük el az egyedileg kialakított koronát, amely tökéletesen illeszkedik színben és formában a természetes fogaihoz.
+   Digitális lenyomat alapján készítjük el az egyedileg kialakított koronát, amely tökéletesen illeszkedik színben és formában a természetes fogaihoz.
 
 6. **Korona végleges rögzítése:**
 
-Az elkészült koronát biztonságosan rögzítjük az implantátumra, és ellenőrizzük a harapási pozíciót. Gondozási tanácsokat is adunk.
+   Az elkészült koronát biztonságosan rögzítjük az implantátumra, és ellenőrizzük a harapási pozíciót. Gondozási tanácsokat is adunk.
 
 ---
 
-## Gyakran ismételt kérdések az implantátumokról
+## Gyakori kérdések a fogimplantátumról
 
-**Fájdalommentes a fogimplantátum beültetése?**
+### Fáj a fogimplantátum beültetése?
 
-A beültetés helyi érzéstelenítésben történik, így a beavatkozás alatt a cél a fájdalom megelőzése. Közben nyomást vagy rezgést érezhet. Az érzéstelenítő elmúlása után átmeneti fájdalom vagy duzzanat jelentkezhet, ennek mértéke és a felépülés ideje egyénenként változik. A konzultáción kezelőorvosa ismerteti, mire számíthat, és hogyan enyhíthető a műtét utáni kellemetlenség.
+A fogorvos helyi érzéstelenítést ad, hogy megelőzze a fájdalmat a beültetés alatt. Közben nyomást vagy rezgést érezhet. Amikor az érzéstelenítő hatása elmúlik, átmeneti fájdalom vagy duzzanat jelentkezhet. A panaszok erőssége és a felépülés ideje egyénenként eltér. A konzultáción a fogorvos elmondja, mire számíthat, és hogyan enyhíthető a műtét utáni kellemetlenség.
 
-**Mennyibe kerülnek az implantátumok? – Implantátum árak Győrben:**
+### Mennyibe kerül a fogimplantátum Győrben?
 
-Az implantátumok ára Győrben több tényezőtől függ, például az implantátumok számától, anyagától és a kezelés összetettségétől. Az ingyenes és kötelezettségmentes konzultáció során személyre szabott árajánlatot nyújtunk az Ön egyedi igényei alapján.
+Az implantátumok ára több tényezőtől függ, például az implantátumok számától, anyagától és a kezelés összetettségétől. A kezelés árát személyesen beszéljük meg, mielőtt Ön dönt.
 
-**Milyen anyagból készülnek az implantátumok?**
+### Milyen anyagból készülnek az implantátumok?
 
 Csúcsminőségű titán és cirkónium implantátumokat használunk. A titán jól beépül a csontba, míg a fémmentes cirkónium jó választás fémérzékeny pácienseknek.
 
-**Kik kaphatnak implantátumot?**
+### Kik kaphatnak implantátumot?
 
 A legtöbb egészséges felnőtt megfelelő csontállománnyal alkalmas az implantációra. Konzultáció során értékeljük az általános egészségi állapotot, szájhigiéniát, dohányzási szokásokat és csontminőséget.
 
-**Kik nem kaphatnak implantátumot?**
+### Mi befolyásolhatja a beültetést?
 
 Bizonyos betegségek, gyógyszerek, aktív szájüregi gyulladás, dohányzás vagy folyamatban lévő onkológiai kezelés befolyásolhatja az implantáció időzítését és kockázatait. Ezek önmagukban nem minden esetben jelentenek kizáró okot. A kezelőorvos a kórelőzmény és a vizsgálatok alapján tud személyre szabott tájékoztatást adni.
 
-**Mennyi ideig tartanak az implantátumok?**
+### Mennyi ideig tartanak az implantátumok?
 
 Megfelelő ápolás és rendszeres kontroll mellett az implantátumok akár egy életen át kitartanak. A korona 15-20 év után cserére szorulhat a természetes kopás miatt, de maga az implantátum általában tartósan a helyén marad.
 
-**Hogyan kell ápolni az implantátumokat?**
+### Hogyan kell ápolni az implantátumokat?
 
 Ugyanúgy kell gondozni, mint a természetes fogakat: napi fogmosás, fogselyem, rendszeres fogászati kontroll. Szükség esetén speciális eszközöket is ajánlunk.
 
-**Lehet minden fogamat implantátummal pótolni?**
+### Lehet minden fogamat implantátummal pótolni?
 
 Igen, teljes szájrehabilitáció is lehetséges All-on-4 vagy egyedi implantátumok alkalmazásával. Konzultáción javasoljuk az Ön állapotához leginkább megfelelő megoldást.
 
-**Mikor ehetek újra rendesen implantáció után?**
+### Mikor ehetek újra rendesen implantáció után?
 
 Az implantáció után az első héten puha ételek fogyasztása ajánlott. A gyógyulás előrehaladtával fokozatosan visszatérhet megszokott étrendjéhez. Teljes rágóképesség csak a végleges korona rögzítése után áll helyre.
 
-**Köztes időszakban nincs fogam az implantátumok beültetése alatt?**
+### Kaphatok ideiglenes fogpótlást a gyógyulás idejére?
 
-Nem feltétlenül. Sok esetben ideiglenes fogpótlást biztosítunk, hogy a beavatkozás alatt és a gyógyulási időszakban se legyen látható hiány a mosolyában. Ez lehet részleges vagy teljes ideiglenes fogsor, vagy akár ideiglenes koronák, amelyek segítenek az esztétika és a rágóképesség fenntartásában a gyógyulás ideje alatt.
+Sok esetben tudunk ideiglenes fogpótlást adni a gyógyulás idejére. Ez lehet részleges vagy teljes ideiglenes fogsor, esetleg ideiglenes korona. Az ideiglenes pótlás a hiányzó fogak helyét tölti ki, és megkönnyítheti a rágást.
 
 ---
 
-## Készen áll, hogy visszanyerje a mosolyát? Vegye fel velünk a kapcsolatot!
-
-Ne hagyja, hogy a hiányzó fogak visszatartsák az önbizalomtól vagy az élet örömeitől. Foglaljon időpontot konzultációra, és ismerje meg, hogyan segíthetnek Önnek a fogászati implantátumok.
-
-*A Perident Fogászat Győr szívében várja azokat a pácienseket, akik magas színvonalú implantációs kezelést keresnek a régióban.*
+## Időpontkérés

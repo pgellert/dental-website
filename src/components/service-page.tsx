@@ -20,6 +20,7 @@ export default function ServicePage({
   markdown,
   image,
   image_alt = null,
+  prioritizeContent = false,
 }) {
   const { locale } = useRouter()
   const content = data[locale]
@@ -28,19 +29,36 @@ export default function ServicePage({
     <Fragment>
       <BasePage title={title} meta_description={meta_description}>
         <div className="flex gap-8 flex-col lg:flex-row">
-          <div className="overflow-hidden lg:h-96 float w-full lg:mt-32 lg:w-1/3 lg:border-8 lg:shadow-2xl lg:border-sky-600">
+          <div
+            className={
+              prioritizeContent
+                ? "hidden overflow-hidden rounded-lg lg:mt-12 lg:block lg:w-1/3 lg:self-start"
+                : "overflow-hidden lg:h-96 float w-full lg:mt-32 lg:w-1/3 lg:border-8 lg:shadow-2xl lg:border-sky-600"
+            }
+          >
             <Image
               src={image || carousel2}
               alt={image_alt || title}
-              sizes="(max-width: 420px) 100vw, 400"
-              className="w-full lg:h-96 object-cover"
-              priority
-              fetchPriority="high"
+              sizes={
+                prioritizeContent
+                  ? "(min-width: 1024px) 25vw, 1px"
+                  : "(max-width: 420px) 100vw, 400px"
+              }
+              className={
+                prioritizeContent
+                  ? "w-full object-cover"
+                  : "w-full lg:h-96 object-cover"
+              }
+              priority={!prioritizeContent}
+              fetchPriority={prioritizeContent ? undefined : "high"}
             />
           </div>
 
           <Container className="w-full">
-            <Content markdown={markdown} />
+            <Content
+              markdown={markdown}
+              prioritizeContent={prioritizeContent}
+            />
             {CTAButtons()}
           </Container>
         </div>
@@ -50,14 +68,22 @@ export default function ServicePage({
   )
 }
 
-export function Content({ markdown }) {
+export function Content({ markdown, prioritizeContent = false }) {
   return (
-    <article className="p-4 prose prose-stone max-w-none prose-img:rounded-xl lg:prose-lg prose-p:leading-relaxed prose-p:text-justify">
+    <article
+      className={`p-4 prose prose-stone prose-img:rounded-xl lg:prose-lg prose-p:leading-relaxed ${
+        prioritizeContent ? "mx-auto" : "max-w-none prose-p:text-justify"
+      }`}
+    >
       <ReactMarkdown
         rehypePlugins={[rehypeRaw]}
         components={{
-          a: ({ node, ...props }) => {
-            return <Link href={props.href as string}>{props.children[0]}</Link>
+          a: ({ href, className, children }) => {
+            return (
+              <Link href={href as string} className={className}>
+                {children}
+              </Link>
+            )
           },
           p: (paragraph) => {
             const { node } = paragraph

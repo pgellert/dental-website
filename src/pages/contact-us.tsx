@@ -122,7 +122,7 @@ function Content({ content, global_content }) {
             </div>
             <hr className="mt-4 mb-6"></hr>
             <div>
-              <form onSubmit={handleOnSubmit}>
+              <form id="enquiry" className="scroll-mt-6" onSubmit={handleOnSubmit}>
                 <fieldset disabled={sending}>
                   <legend className="mb-4 text-lg font-semibold text-sky-500">
                     {global_content.contact.enquire}
