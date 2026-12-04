@@ -10,7 +10,7 @@ export const data = {
     title: "Magán Fogorvos Győrben",
     subtitle:
       "A Perident csapata arra törekszik, hogy hatékonyan segítsen Önnek fogászati problémáiban, hogy ne kelljen a fájdalmat, kényelmetlenséget vagy foghibákat sokáig elviselnie.",
-    booking: "Időpontfoglalás",
+    booking: "Időpontkérés",
     call: "Hívjon minket",
   },
   de: {
