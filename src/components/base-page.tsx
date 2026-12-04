@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react"
 
 import { Inter } from "next/font/google"
 import Head from "next/head"
-import Router, { useRouter } from "next/router"
-import CookieConsent from "react-cookie-consent"
-import { getCookieConsentValue } from "react-cookie-consent"
+import { useRouter } from "next/router"
+import Script from "next/script"
+import CookieConsent, { getCookieConsentValue } from "react-cookie-consent"
 
 import Footer from "@components/footer"
 import Navbar from "@components/navbar"
@@ -21,6 +21,8 @@ const skipLinkLabel = {
   hu: "Ugrás a fő tartalomhoz",
   de: "Zum Hauptinhalt springen",
 }
+const consentButtonClass =
+  "min-h-[44px] rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-800 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
 
 export default function BasePage({
   title,
@@ -105,31 +107,17 @@ export default function BasePage({
         ) : (
           <link rel="canonical" href={urlForLocale(pagePath, locale)} />
         )}
-        {!noIndex && locales.map((loc) => {
-          return (
-            <link
-              key={loc}
-              rel="alternate"
-              hrefLang={loc}
-              href={urlForLocale(pagePath, loc)}
-            />
-          )
-        })}
-
-        {/* Google tag manager */}
-        {consentGiven ? (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-                })(window,document,'script','dataLayer','${gtm_id}');`,
-            }}
-          />
-        ) : (
-          <></>
-        )}
+        {!noIndex &&
+          locales.map((loc) => {
+            return (
+              <link
+                key={loc}
+                rel="alternate"
+                hrefLang={loc}
+                href={urlForLocale(pagePath, loc)}
+              />
+            )
+          })}
 
         {includeSchema ? (
           <script
@@ -143,6 +131,15 @@ export default function BasePage({
           <></>
         )}
       </Head>
+      {consentGiven && (
+        <Script id="perident-gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer',${JSON.stringify(gtm_id)});`}
+        </Script>
+      )}
       <div className={`mx-0 antialiased xl:mx-12 ${inter.className}`}>
         <a
           href="#main-content"
@@ -150,16 +147,6 @@ export default function BasePage({
         >
           {skipLinkLabel[locale]}
         </a>
-        {/* Google tag manager */}
-        {consentGiven ? (
-          <noscript
-            dangerouslySetInnerHTML={{
-              __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=${gtm_id}" height="0" width="0" style="display:none;visibility:hidden;"`,
-            }}
-          />
-        ) : (
-          <></>
-        )}
         <Navbar />
         <main id="main-content" tabIndex={-1}>
           {children}
@@ -167,14 +154,16 @@ export default function BasePage({
         <Footer />
         <CookieConsent
           enableDeclineButton
-          onDecline={() => {
-            Router.reload()
-          }}
-          onAccept={() => {
-            Router.reload()
-          }}
+          disableStyles
+          onAccept={() => setConsentGiven(true)}
+          containerClasses="fixed inset-x-0 z-50 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-gray-300 bg-white px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] text-sm text-gray-800 sm:px-8"
+          buttonWrapperClasses="flex flex-wrap gap-2"
+          buttonClasses={consentButtonClass}
+          declineButtonClasses={consentButtonClass}
           buttonText={content.cookie.accept}
           declineButtonText={content.cookie.decline}
+          ariaAcceptLabel={content.cookie.accept}
+          ariaDeclineLabel={content.cookie.decline}
         >
           {content.cookie.description}
         </CookieConsent>
@@ -228,12 +217,14 @@ const structured_data = {
   priceRange: "$$",
   openingHoursSpecification: clinicHours.flatMap((entry) =>
     "opens" in entry
-      ? [{
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: entry.day[0].toUpperCase() + entry.day.slice(1),
-          opens: entry.opens,
-          closes: entry.closes,
-        }]
+      ? [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: entry.day[0].toUpperCase() + entry.day.slice(1),
+            opens: entry.opens,
+            closes: entry.closes,
+          },
+        ]
       : [],
   ),
   review: testimonials["hu"].testimonials.map((item) => ({
