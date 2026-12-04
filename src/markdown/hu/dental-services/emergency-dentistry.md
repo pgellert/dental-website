@@ -1,7 +1,3 @@
-# Azonnali fogorvos Győrben
-
-Időpont foglalás: <a href="tel:+36-20-567-5678">+36-20-567-5678</a>
-
 ## Mi számít fogászati ​​vészhelyzetnek?
 Lépjen kapcsolatba velünk a lehető leghamarabb, ha az alábbi tünetek bármelyikét észleli:
 

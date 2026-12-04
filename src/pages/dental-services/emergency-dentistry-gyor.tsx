@@ -23,12 +23,29 @@ const data = {
 
 export default function Home({ markdown, locale }) {
   const content = data[locale]
+  const isHungarian = locale === "hu"
   return (
     <ServicePage
       title={content.title}
       markdown={markdown}
       meta_description={content.meta_description}
       image={toothache}
+      prioritizeContent={isHungarian}
+      intro={
+        isHungarian ? (
+          <>
+            <h1>Azonnali fogorvos Győrben</h1>
+            <div className="not-prose mb-6">
+              <a
+                href="tel:+36205675678"
+                className="inline-flex min-h-[44px] touch-manipulation items-center justify-center rounded-md bg-sky-700 px-4 py-2 text-center font-semibold text-white hover:bg-sky-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700"
+              >
+                Hívás: +36 20 567 5678
+              </a>
+            </div>
+          </>
+        ) : null
+      }
     />
   )
 }
