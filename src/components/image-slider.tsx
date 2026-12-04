@@ -2,28 +2,26 @@ import { useEffect } from "react"
 
 import Image from "next/image"
 
-export function ImageSlider({ images, indicators, slide, objectFit }) {
+export function ImageSlider({ images, indicators, objectFit }) {
   return (
     <div className={`${height()}`}>
-      <Carousel
-        images={images}
-        slide={slide}
-        indicators={indicators}
-        objectFit={objectFit}
-      />
+      <Carousel images={images} indicators={indicators} objectFit={objectFit} />
     </div>
   )
 }
 
-function CarouselItem({ image, priority, objectFitStyle }) {
+function CarouselItem({ image, priority, alt, isFirst, objectFitStyle }) {
   return (
-    <div className="w-full duration-700 ease-in-out" data-carousel-item>
+    <div
+      className={`absolute inset-0 w-full duration-700 ease-in-out motion-reduce:duration-0 ${isFirst ? "" : "hidden"}`}
+      data-carousel-item={isFirst ? "active" : ""}
+    >
       <Image
         className={`bg-black absolute brightness-90 block w-full ${height()} -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2`}
         src={image}
         sizes="100vw"
         style={{ width: "100%", objectFit: objectFitStyle }}
-        alt="Fehér fogsor - Perident Fogorvos Győr"
+        alt={alt}
         priority={priority}
       />
     </div>
@@ -34,7 +32,7 @@ function height() {
   return "h-72 md:h-96"
 }
 
-function Carousel({ images, indicators, slide, objectFit }) {
+function Carousel({ images, indicators, objectFit }) {
   useEffect(() => {
     let active = true
     void import("flowbite").then(({ initCarousels }) => {
@@ -47,12 +45,7 @@ function Carousel({ images, indicators, slide, objectFit }) {
   }, [images])
 
   return (
-    <div
-      id="default-carousel"
-      className="relative"
-      data-carousel={slide ? "slide" : "static"}
-      data-carousel-interval="5000"
-    >
+    <div className="relative" data-carousel="static">
       <div className={`${height()} relative overflow-hidden`}>
         {images.map((item, index) => {
           return (
@@ -60,6 +53,8 @@ function Carousel({ images, indicators, slide, objectFit }) {
               key={index}
               image={item.image}
               priority={item.priority}
+              alt={item.alt ?? ""}
+              isFirst={index === 0}
               objectFitStyle={objectFit}
             />
           )
@@ -75,7 +70,7 @@ function Carousel({ images, indicators, slide, objectFit }) {
               type="button"
               className="w-3 h-3 rounded-full"
               aria-current="false"
-              aria-label={`"Slide ${index}`}
+              aria-label={`Slide ${index + 1}`}
               data-carousel-slide-to={index}
             ></button>
           )
