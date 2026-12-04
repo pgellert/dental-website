@@ -9,11 +9,10 @@ export const data = {
   },
   hu: {
     paragraphs: [
-      "Kedves leendő páciensünk! Szeretettel köszöntöm Önt weboldalunkon!",
-      "Dr. Peresztegi Szabolcs vagyok. A fogorvosi praktizálást 1997-ben kezdtem el. Kezdetben nagyobb fogorvosi komplexumokban dolgoztam, majd saját fogászati magánrendelőmet 2000-ben nyitottam meg Győrben, Perident néven. Asszisztensemmel, Mehrmann Kingaval, a kezdetek óta, 2000-óta együtt dolgozunk.",
-      "Több mint 20 éves tapasztalatom van implantálásban, koronák, hidak behelyezésében és más fogászati kezelésekben. Fog és szájbetegségekre, fogpótlásokra, implantológiára, és konzerválófogászatra specializálódtam.",
-      "A Budapesti Semmelweis Egyetemen tanultam általános orvosi, majd fogorvosi szakon. Ezután 2 mesterképzést vegeztem el a Westfälische Wilhelms-Universität egyetemen Münsterben, valamint az International Medical College-ban",
+      "Dr. Peresztegi Szabolcs 1997 óta dolgozik fogorvosként. Győri magánrendelőjét, a Perident Fogászatot 2000-ben nyitotta meg.",
+      "A Semmelweis Egyetemen szerzett fogorvosi diplomát, majd Münsterben implantológiai képzést végzett.",
     ],
+    profileLabel: "Dr. Peresztegi Szabolcs szakmai bemutatkozása",
   },
   de: {
     paragraphs: [
