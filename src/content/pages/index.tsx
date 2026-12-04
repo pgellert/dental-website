@@ -17,6 +17,9 @@ export const data = {
     },
     testimonials: {
       title: "Patient reviews",
+      googleMapsLabel: "Read reviews on Google Maps",
+      reviewCountLabel: "reviews",
+      ratingDateLabel: "As of",
     },
     map: {
       title: "Map",
@@ -61,6 +64,9 @@ export const data = {
     },
     testimonials: {
       title: "Betegeink véleménye",
+      googleMapsLabel: "Vélemények a Google Térképen",
+      reviewCountLabel: "vélemény",
+      ratingDateLabel: "Ellenőrizve",
     },
     map: {
       title: "Megközelítés",
@@ -87,6 +93,9 @@ export const data = {
     },
     testimonials: {
       title: "Patientenbewertungen",
+      googleMapsLabel: "Bewertungen auf Google Maps lesen",
+      reviewCountLabel: "Bewertungen",
+      ratingDateLabel: "Stand",
     },
     map: {
       title: "Karte",

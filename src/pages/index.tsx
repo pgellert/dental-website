@@ -1,5 +1,6 @@
 import React from "react"
 
+import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/router"
 
@@ -15,6 +16,13 @@ import Team from "@components/team"
 import Testimonials from "@components/testimonials"
 import { data } from "@content/pages"
 import { data as contactData } from "@content/pages/contact-us"
+
+import googleG from "../../public/img/google-g.png"
+
+const clinicGoogleMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Perident+Fog%C3%A1szat+Gy%C5%91r&query_place_id=ChIJpw5ysHbAa0cRda-ezVPzaq0"
+
+const googleRating = { value: 4.7, count: 48, date: "2026-12-04" }
 
 export default function Home() {
   const { locale } = useRouter()
@@ -93,6 +101,32 @@ export default function Home() {
           </div>
         </Section>
         <Section title={content.testimonials.title} anchor={"velemenyek"}>
+          <div className="px-6 text-center">
+            <p className="text-sm text-gray-800 dark:text-gray-100">
+              <strong className="text-lg tabular-nums">
+                {new Intl.NumberFormat(locale).format(googleRating.value)} / 5
+              </strong>{" "}
+              <span aria-hidden="true">·</span>{" "}
+              {new Intl.NumberFormat(locale).format(googleRating.count)}{" "}
+              {content.testimonials.reviewCountLabel}
+            </p>
+            <p className="mb-3 mt-1 text-xs text-gray-600 dark:text-gray-300">
+              {content.testimonials.ratingDateLabel}{" "}
+              <time dateTime={googleRating.date}>
+                {new Intl.DateTimeFormat(locale, {
+                  dateStyle: "long",
+                  timeZone: "UTC",
+                }).format(new Date(googleRating.date))}
+              </time>
+            </p>
+            <a
+              href={clinicGoogleMapsUrl}
+              className="inline-flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-md border border-gray-200 px-4 py-2 text-sm font-medium text-sky-800 hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:border-gray-600 dark:text-sky-200 dark:hover:bg-slate-800 dark:focus-visible:outline-sky-300"
+            >
+              <Image src={googleG} alt="" width={24} height={24} />
+              {content.testimonials.googleMapsLabel}
+            </a>
+          </div>
           <Testimonials />
         </Section>
       </BasePage>
