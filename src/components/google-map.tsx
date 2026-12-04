@@ -18,26 +18,16 @@ export default function PeridentMap({ className, defer = false }) {
     return () => clearTimeout(timeOut)
   }, [defer])
 
-  if (!mapsApiKey) {
-    return (
-      <div className={className}>
-        <a href={clinicDirectionsUrl} className="text-sky-700 underline">
-          Perident · Google Maps
-        </a>
-      </div>
-    )
-  }
+  if (!mapsApiKey || !showMap) return null
 
   return (
-    showMap && (
-      <LoadScriptNext
-        googleMapsApiKey={mapsApiKey}
-        preventGoogleFontsLoading={true}
-      >
-        <GoogleMap zoom={16} center={center} mapContainerClassName={className}>
-          <MarkerF position={center} />
-        </GoogleMap>
-      </LoadScriptNext>
-    )
+    <LoadScriptNext
+      googleMapsApiKey={mapsApiKey}
+      preventGoogleFontsLoading={true}
+    >
+      <GoogleMap zoom={16} center={center} mapContainerClassName={className}>
+        <MarkerF position={center} />
+      </GoogleMap>
+    </LoadScriptNext>
   )
 }

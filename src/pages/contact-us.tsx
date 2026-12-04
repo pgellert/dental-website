@@ -218,10 +218,7 @@ function Content({ content, global_content }) {
                 ))}
               </ul>
             </div>
-            <hr className="mt-4 mb-6"></hr>
-            <div className="w-full items-center">
-              <PeridentMap className={"w-full h-56"} />
-            </div>
+            <PeridentMap className="mt-6 h-56 w-full rounded-md" />
           </div>
         </div>
       </div>
