@@ -16,6 +16,11 @@ import { generateLocalUrl } from "lib/domain"
 import { ScrollToTopButton } from "./scroll-up-button"
 
 const inter = Inter({ subsets: ["latin"] })
+const skipLinkLabel = {
+  en: "Skip to main content",
+  hu: "Ugrás a fő tartalomhoz",
+  de: "Zum Hauptinhalt springen",
+}
 
 export default function BasePage({
   title,
@@ -138,7 +143,13 @@ export default function BasePage({
           <></>
         )}
       </Head>
-      <main className={"mx-0 xl:mx-12 antialiased" + inter.className}>
+      <div className={`mx-0 antialiased xl:mx-12 ${inter.className}`}>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-sky-800 focus:px-4 focus:py-3 focus:text-white"
+        >
+          {skipLinkLabel[locale]}
+        </a>
         {/* Google tag manager */}
         {consentGiven ? (
           <noscript
@@ -150,7 +161,9 @@ export default function BasePage({
           <></>
         )}
         <Navbar />
-        {children}
+        <main id="main-content" tabIndex={-1}>
+          {children}
+        </main>
         <Footer />
         <CookieConsent
           enableDeclineButton
@@ -166,7 +179,7 @@ export default function BasePage({
           {content.cookie.description}
         </CookieConsent>
         <ScrollToTopButton />
-      </main>
+      </div>
     </div>
   )
 }
