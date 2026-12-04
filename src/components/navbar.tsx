@@ -18,7 +18,7 @@ export default function Navbar() {
         <Disclosure>
           {({ open }) => (
             <>
-              <div className="flex w-full flex-wrap items-center justify-between lg:w-auto align-middle">
+              <div className="flex w-full flex-wrap items-center justify-between xl:w-auto align-middle">
                 <Link
                   href="/"
                   title={content.logo_alt}
@@ -32,7 +32,7 @@ export default function Navbar() {
                   />
                 </Link>
 
-                <div className="justify-end flex flex-nowrap item-center lg:hidden">
+                <div className="justify-end flex flex-nowrap item-center xl:hidden">
                   <LanguageSwitcher locales={locales} asPath={asPath} />
                   <Disclosure.Button
                     aria-label="Toggle Menu"
@@ -60,7 +60,7 @@ export default function Navbar() {
                   </Disclosure.Button>
                 </div>
 
-                <Disclosure.Panel className="my-5 flex w-full flex-wrap lg:hidden">
+                <Disclosure.Panel className="my-5 flex w-full flex-wrap xl:hidden">
                   <>
                     {content.nav_items.map((item, index) => (
                       <Link
@@ -73,7 +73,7 @@ export default function Navbar() {
                     ))}
                     <Link
                       href={content.call_to_action.href}
-                      className="mt-3 w-full rounded-md bg-sky-600 px-6 py-2 text-center text-white lg:ml-5"
+                      className="mt-3 w-full rounded-md bg-sky-600 px-6 py-2 text-center text-white"
                     >
                       {content.call_to_action.title}
                     </Link>
@@ -85,8 +85,8 @@ export default function Navbar() {
         </Disclosure>
 
         {/* menu  */}
-        <div className="hidden text-center lg:flex lg:items-center">
-          <ul className="flex-1 list-none items-center justify-end pt-6 lg:flex lg:pt-0">
+        <div className="hidden text-center xl:flex xl:items-center">
+          <ul className="flex list-none items-center justify-end">
             {content.nav_items.map((menu, index) => (
               <li className="nav__item mr-3" key={index}>
                 <Link
@@ -101,7 +101,7 @@ export default function Navbar() {
         </div>
 
         <div className="flex flex-nowrap justify-end content-center items-center">
-          <div className="nav__item mr-5 hidden space-x-4 lg:flex">
+          <div className="nav__item mr-5 hidden space-x-4 xl:flex">
             <Link
               href={content.call_to_action.href}
               className="rounded-md bg-sky-600 px-6 py-2 text-white md:ml-5"
@@ -109,7 +109,7 @@ export default function Navbar() {
               {content.call_to_action.title}
             </Link>
           </div>
-          <div className="nav__item mr-3 flex flex-nowrap hidden lg:flex">
+          <div className="nav__item mr-3 hidden flex-nowrap xl:flex">
             <LanguageSwitcher locales={locales} asPath={asPath} />
           </div>
         </div>
