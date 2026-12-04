@@ -32,8 +32,26 @@ export const data = {
     services: {
       title: "Fogászati kezeléseink",
     },
-    benefits: {
-      title: "Miért a Perident Fogászat?",
+    firstVisit: {
+      title: "Mire számíthat az első látogatáskor?",
+      steps: [
+        {
+          title: "Időpont-egyeztetés",
+          description:
+            "Küldje el időpontkérését az űrlapon. A recepción telefonon vagy üzenetben keresik meg Önt, hogy egyeztessenek az első látogatás időpontjáról.",
+        },
+        {
+          title: "Az első találkozó",
+          description:
+            "Az első látogatáskor megbeszéljük, miért keresett fel minket, és hogyan tudunk segíteni.",
+        },
+        {
+          title: "Költségek a kezelés előtt",
+          description:
+            "Mielőtt bármilyen kezelésbe belevágna, személyesen elmondjuk, mennyibe kerül a javasolt kezelés.",
+        },
+      ],
+      appointment: "Időpontkérés",
     },
     dentist: {
       title: "Dr. Peresztegi Szabolcs fogorvos",
