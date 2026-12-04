@@ -1,5 +1,3 @@
-import React from "react"
-
 import { faLinkedin } from "@fortawesome/free-brands-svg-icons"
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome"
 import Image from "next/image"
@@ -7,66 +5,54 @@ import { useRouter } from "next/router"
 
 import { data } from "@content/components/team"
 
-import Container from "./container"
-
-export default function Team(props) {
+export default function Team() {
   const { locale } = useRouter()
   const content = data[locale]
 
   return (
-    <>
-      <Container className="flex w-full flex-wrap items-center m-6">
-        <ul className="flex w-full flex-row flex-wrap place-content-center gap-10">
-          {content.members.map((item, index) => (
-            <TeamMember
-              key={index}
-              image={item.image}
-              name={item.name}
-              title={item.title}
-              linkedinLink={item.linkedin}
-            />
-          ))}
-        </ul>
-      </Container>
-    </>
+    <ul className="mx-auto grid max-w-xl grid-cols-2 gap-3 px-5 sm:gap-6">
+      {content.members.map((item) => (
+        <TeamMember
+          key={item.name}
+          image={item.image}
+          name={item.name}
+          title={item.title}
+          linkedinLink={item.linkedin}
+        />
+      ))}
+    </ul>
   )
 }
 
 function TeamMember({ image, name, title, linkedinLink }) {
-  const imageCss = { width: "100%", height: "auto" }
-
   return (
-    <li className="3xl:basis-1/4 w-full basis-1/2 rounded-lg bg-white shadow hover:shadow-md lg:basis-1/4 xl:basis-1/4">
+    <li className="min-w-0 overflow-hidden rounded-lg border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-800">
       <Image
         src={image}
-        sizes="100vw"
-        alt={name + " inside Perident"}
-        style={imageCss}
+        sizes="(max-width: 576px) 50vw, 256px"
+        alt=""
+        className="aspect-[4/5] w-full object-cover"
       />
 
-      <div className="relative p-4">
-        <h3 className="text-base font-medium text-gray-800 md:text-xl">
+      <div className="p-3 sm:p-4">
+        <h3 className="text-sm font-semibold text-gray-800 dark:text-gray-100 sm:text-lg">
           {name}
         </h3>
-
-        <div className="mt-1 inline-flex items-center text-base">
-          {linkedinLink === null || typeof linkedinLink === "undefined" ? (
-            ""
-          ) : (
-            <a
-              title="LinkedIn"
-              target="_blank"
-              href={linkedinLink}
-              rel="noopener noreferrer"
-            >
-              {React.cloneElement(<FontAwesomeIcon icon={faLinkedin} />, {
-                className: "w-6 h-6 text-blue-600 mr-2",
-              })}
-            </a>
-          )}
-
-          <p className="text-gray-600">{title}</p>
-        </div>
+        <p className="mt-1 text-sm text-gray-700 dark:text-gray-200">{title}</p>
+        {linkedinLink && (
+          <a
+            href={linkedinLink}
+            className="inline-flex min-h-[44px] touch-manipulation items-center gap-1 rounded-sm text-xs font-medium text-sky-800 underline hover:text-sky-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 dark:text-sky-200"
+            aria-label={`LinkedIn: ${name}`}
+          >
+            <FontAwesomeIcon
+              icon={faLinkedin}
+              className="h-4 w-4"
+              aria-hidden="true"
+            />
+            LinkedIn
+          </a>
+        )}
       </div>
     </li>
   )
