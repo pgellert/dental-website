@@ -20,39 +20,33 @@ export default function Services(props) {
   return (
     <>
       <Container className="m-0 p-0 lg:mx-auto">
-        <div className="mx-auto divide-y divide-opacity-20 divide-dashed divide-sky-700 bg-sky-50 text-gray-600 shadow-md py-8 md:p-10 md:w-3/5">
-          <ul className="mb-6 w-full flex flex-row flex-wrap justify-center gap-y-1">
+        <div className="mx-auto divide-y divide-sky-200 bg-sky-50 py-5 text-gray-700 dark:divide-slate-700 dark:bg-slate-900 dark:text-gray-200 md:w-3/5 md:p-10">
+          <ul className="mb-4 flex w-full flex-wrap justify-center gap-1 px-2">
             {content.bullets.map((item, index) => (
               <li key={index}>
                 <button
+                  type="button"
+                  aria-pressed={selectedIndex === index}
                   onClick={() => setSelectedIndex(index)}
-                  className={
-                    (selectedIndex == index
-                      ? "border-sky-600"
-                      : "border-transparent") +
-                    " border-2 border-opacity-40 duration-100 px-3 py-1 tracking-tight text-sm text-semi uppercase rounded-full"
-                  }
-                  title={item.title}
+                  className={`min-h-[44px] touch-manipulation rounded-full px-3 text-sm font-medium hover:bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 dark:hover:bg-slate-700 dark:focus-visible:outline-sky-300 ${selectedIndex === index ? "bg-sky-100 text-sky-950 ring-1 ring-inset ring-sky-600 dark:bg-slate-700 dark:text-white dark:ring-sky-300" : ""}`}
                 >
                   {item.title}
                 </button>
               </li>
             ))}
           </ul>
-          <div className="px-4 py-6">
+          <div className="px-4 pt-5">
             {content.bullets.map((item, index) => (
               <div
                 key={index}
-                className={`${selectedIndex == index ? "" : "hidden"} mt-8 space-y-4 text-left text-gray-500 dark:text-gray-400`}
+                className={`${selectedIndex === index ? "" : "hidden"} space-y-3 text-left`}
               >
                 <ServiceImage
                   image={item.image}
                   title={item.title}
                   link={item.link}
                 />
-                <p className="px-4 pt-4 pb-2 whitespace-pre-wrap">
-                  {item.desc}
-                </p>
+                <p className="whitespace-pre-wrap px-2">{item.desc}</p>
                 <LearnMore
                   text={item.linkLabel ?? content.learn_more}
                   link={item.link}
@@ -91,10 +85,10 @@ function LearnMore({ text, link, title }) {
     <Link
       title={title}
       href={link}
-      className="mt-2 px-4 flex items-center space-x-2"
+      className="flex min-h-[44px] touch-manipulation items-center gap-2 rounded-sm px-2 font-medium text-sky-800 underline underline-offset-2 hover:text-sky-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-sky-700 dark:text-sky-200 dark:hover:text-white dark:focus-visible:outline-sky-300"
     >
       <ArrowIcon />
-      <span className="font-medium">{text}</span>
+      <span>{text}</span>
     </Link>
   )
 }
