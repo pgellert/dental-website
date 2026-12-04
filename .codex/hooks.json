@@ -1,0 +1,16 @@
+{
+  "description": "Remind Codex to finish authorized work before handing it back.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/printf '%s\\n' 'Continue through the remaining authorized steps until the requested work is complete. If one step needs user input, authentication, or approval, finish independent work and ask for the specific input needed. Follow the latest user request, including requests to pause, stop, or plan only. Preserve all project rules and approval requirements.'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
