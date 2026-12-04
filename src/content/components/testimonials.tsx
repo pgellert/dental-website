@@ -1,29 +1,34 @@
-import { faFacebook } from "@fortawesome/free-brands-svg-icons"
+export const googleReviewLinks: Partial<Record<string, string>> = {
+  János: "https://maps.app.goo.gl/cCe5CdpvLLG8L3Ku7",
+  Nicolette: "https://maps.app.goo.gl/LqpaZxGjgYbjP26e7",
+  Sándor: "https://maps.app.goo.gl/GYAWzkJiuhPQC6Mg8",
+  Csaba: "https://maps.app.goo.gl/xNuw6NabHZgsLup4A",
+  Zsanett: "https://maps.app.goo.gl/KrKSdfj43FvsE6GX6",
+  Virgil: "https://maps.app.goo.gl/ovAvjzcWiFPa3QxW7",
+}
 
 export const data = {
   en: {
     testimonials: [
       {
-        text: "Friendly welcome, correct orientation, quality work! Thanks!",
+        text: "A friendly welcome, clear information and quality work. Thank you!",
         name: "János",
       },
       {
-        text: "Correct dental care, I recommend to everyone!",
+        text: "Good dental care. I’d recommend it to anyone!",
         name: "Nicolette",
-        icon: faFacebook,
       },
       {
-        text: "If you come to Perident Dentistry, you will find the kind, very knowledgeable, high quality, quick care professionals.",
+        text: "… You’ll find very kind, knowledgeable professionals who do quality work and provide prompt care. I’d recommend Perident to anyone.",
         name: "Sándor",
       },
       {
-        text: "I was here for tooth extraction, completely painlessly and quickly resolved the matter.",
+        text: "I came here for a tooth extraction. It was completely painless and the problem was resolved quickly. Very friendly and fair. I’d recommend them!",
         name: "Csaba",
       },
       {
-        text: "I can only recommend the place! They work to save the tooth, correctly inform you of the prices before the treatment!",
+        text: "I can only recommend this clinic! They work to save the tooth and explain the costs clearly before treatment.",
         name: "Zsanett",
-        icon: faFacebook,
       },
       {
         text: "Friendly, reassuring atmosphere, doctor and assistant with enormous knowledge and experience.",
@@ -34,23 +39,22 @@ export const data = {
   hu: {
     testimonials: [
       {
-        text: "Barátságos fogadtatás, korrekt tájákoztatás, minőségi munka! Köszönöm!",
+        text: "Barátságos fogadtatás, korrekt tájákoztatás, minőségi munka!\nKöszönöm!",
         name: "János",
         date: "2022-03-11",
       },
       {
-        text: "Korrekt fogászati ellátás, ajánlom mindenkinek!",
+        text: "Korrekt fogászati ellátás ,ajánlom mindenkinek!",
         name: "Nicolette",
         date: "2021-08-23",
-        icon: faFacebook,
       },
       {
-        text: "Ha Ön a Perident Fogászathoz jön, ott a kedves, nagyon hozzáértő, magas színvonalú, gyors ellátást nyújtó szakembereket találja.",
+        text: "… Korrekt, magas szintű tudással bíró, minőségi munkát végző, gyors ellátást biztosító nagyon kedves szakembereket talál. Mindenkinek csak ajánlani tudom a Perident fogászatot.",
         name: "Sándor",
         date: "2021-09-02",
       },
       {
-        text: "Itt voltam foghúzáson, teljesen fájdalommentesen és gyorsan megoldódott a dolog.",
+        text: "Foghúzáson jártam itt, teljesen fájdalommentesen és gyorsan megoldódott a dolog. Nagyon barátságos és korrekt, csak ajánlani tudom!",
         name: "Csaba",
         date: "2021-11-07",
       },
@@ -58,7 +62,6 @@ export const data = {
         text: "Csak ajánlani tudom a helyet! A fog megmentéséért dolgoznak, korrekten tájékoztat a kezelés előtt az árakròl!",
         name: "Zsanett",
         date: "2022-03-16",
-        icon: faFacebook,
       },
       {
         text: "Barátságos, megnyugtató hangulat, óriási tudással és tapasztalattal rendelkező orvos és asszisztens.",
@@ -70,26 +73,24 @@ export const data = {
   de: {
     testimonials: [
       {
-        text: "Freundlicher Empfang, korrekte Orientierung, Qualitätsarbeit! Danke!",
+        text: "Freundlicher Empfang, klare Auskunft und gute Arbeit. Vielen Dank!",
         name: "János",
       },
       {
-        text: "Richtige Zahnpflege, empfehle ich jedem!",
+        text: "Gute zahnärztliche Versorgung. Ich kann die Praxis jedem empfehlen!",
         name: "Nicolette",
-        icon: faFacebook,
       },
       {
-        text: "Wenn Sie zu Perident Dentistry kommen, finden Sie die freundlichen, sehr sachkundigen, qualitativ hochwertigen und schnellen Fachleute.",
+        text: "… Dort finden Sie sehr freundliche, fachkundige Menschen, die gute Arbeit leisten und Ihnen schnell helfen. Ich kann die Zahnarztpraxis Perident jedem empfehlen.",
         name: "Sándor",
       },
       {
-        text: "Ich war zur Zahnextraktion hier, völlig schmerzfrei und schnell gelöst.",
+        text: "Ich war hier, um mir einen Zahn ziehen zu lassen. Es war völlig schmerzfrei und das Problem war schnell gelöst. Sehr freundlich und fair. Ich kann die Praxis nur empfehlen!",
         name: "Csaba",
       },
       {
-        text: "Ich kann den Platz nur weiterempfehlen! Sie arbeiten daran, den Zahn zu retten, informieren Sie vor der Behandlung korrekt über die Preise!",
+        text: "Ich kann die Praxis nur empfehlen! Sie bemühen sich, den Zahn zu erhalten, und informieren vor der Behandlung klar über die Kosten.",
         name: "Zsanett",
-        icon: faFacebook,
       },
       {
         text: "Freundliche, beruhigende Atmosphäre, Arzt und Assistentin mit enormem Wissen und Erfahrung.",
