@@ -7,11 +7,10 @@ describe("Home", () => {
     render(<Home />)
 
     expect(
-      screen.getByRole("heading", { name: "Magán Fogorvos Győrben" })
+      screen.getByRole("heading", { name: "Magánfogorvos Győrben" })
     ).toBeInTheDocument()
-    expect(screen.getAllByRole("link", { name: "Hívjon minket" })[0]).toHaveAttribute(
-      "href",
-      "tel:+36205675678"
-    )
+    expect(
+      screen.getByRole("link", { name: "Hívás: +36 20 567 5678" })
+    ).toHaveAttribute("href", "tel:+36205675678")
   })
 })
