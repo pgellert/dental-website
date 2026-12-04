@@ -1,4 +1,4 @@
-import React, { Fragment } from "react"
+import React, { Fragment, type ReactNode } from "react"
 
 import Image from "next/image"
 import Link from "next/link"
@@ -21,6 +21,8 @@ export default function ServicePage({
   image,
   image_alt = null,
   prioritizeContent = false,
+  intro = null as ReactNode,
+  articleEnd = null as ReactNode,
 }) {
   const { locale } = useRouter()
   const content = data[locale]
@@ -28,11 +30,17 @@ export default function ServicePage({
   return (
     <Fragment>
       <BasePage title={title} meta_description={meta_description}>
-        <div className="flex gap-8 flex-col lg:flex-row">
+        <div
+          className={
+            prioritizeContent
+              ? "mx-auto max-w-6xl lg:grid lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-8"
+              : "flex gap-8 flex-col lg:flex-row"
+          }
+        >
           <div
             className={
               prioritizeContent
-                ? "hidden overflow-hidden rounded-lg lg:mt-12 lg:block lg:w-1/3 lg:self-start"
+                ? "hidden overflow-hidden rounded-lg lg:mt-6 lg:block"
                 : "overflow-hidden lg:h-96 float w-full lg:mt-32 lg:w-1/3 lg:border-8 lg:shadow-2xl lg:border-sky-600"
             }
           >
@@ -41,7 +49,7 @@ export default function ServicePage({
               alt={image_alt || title}
               sizes={
                 prioritizeContent
-                  ? "(min-width: 1024px) 25vw, 1px"
+                  ? "(min-width: 1024px) 256px, 1px"
                   : "(max-width: 420px) 100vw, 400px"
               }
               className={
@@ -54,12 +62,14 @@ export default function ServicePage({
             />
           </div>
 
-          <Container className="w-full">
+          <Container className="min-w-0 w-full">
             <Content
               markdown={markdown}
               prioritizeContent={prioritizeContent}
+              intro={intro}
+              articleEnd={articleEnd}
             />
-            {CTAButtons()}
+            {!articleEnd && <CTAButtons />}
           </Container>
         </div>
         <Testimonials />
@@ -68,13 +78,21 @@ export default function ServicePage({
   )
 }
 
-export function Content({ markdown, prioritizeContent = false }) {
+export function Content({
+  markdown,
+  prioritizeContent = false,
+  intro = null as ReactNode,
+  articleEnd = null as ReactNode,
+}) {
   return (
     <article
       className={`p-4 prose prose-stone prose-img:rounded-xl lg:prose-lg prose-p:leading-relaxed ${
-        prioritizeContent ? "mx-auto" : "max-w-none prose-p:text-justify"
+        prioritizeContent
+          ? "mx-auto prose-h1:mb-5 prose-h1:text-3xl prose-h1:leading-tight sm:prose-h1:text-4xl lg:prose-h1:text-5xl"
+          : "max-w-none prose-p:text-justify"
       }`}
     >
+      {intro}
       <ReactMarkdown
         rehypePlugins={[rehypeRaw]}
         components={{
@@ -126,6 +144,7 @@ export function Content({ markdown, prioritizeContent = false }) {
       >
         {markdown}
       </ReactMarkdown>
+      {articleEnd}
     </article>
   )
 }

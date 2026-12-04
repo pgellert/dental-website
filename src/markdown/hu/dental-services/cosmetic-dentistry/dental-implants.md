@@ -1,9 +1,3 @@
-# Fogimplantátum Győrben
-
-Ha egy vagy több foga hiányzik, az ingyenes konzultáción megbeszéljük, hogy Önnek megfelelő megoldás lehet-e a fogimplantátum.
-
-<p class="not-prose my-6"><a href="/contact-us#enquiry" class="inline-flex min-h-11 items-center justify-center rounded-md bg-sky-700 px-5 py-3 text-center font-semibold leading-snug text-white hover:bg-sky-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-700">Implantációs konzultáció kérése</a></p>
-
 [Dr. Peresztegi Szabolcs fogorvos](/about-us) · Perident Fogászat, 9024 Győr, Nagy Imre út 93.
 
 ## Ingyenes implantációs konzultáció
